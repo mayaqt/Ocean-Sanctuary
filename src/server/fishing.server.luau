@@ -1,3 +1,4 @@
+--listens for requests
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
 
