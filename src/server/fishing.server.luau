@@ -2,15 +2,18 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FishData = Shared:WaitForChild("FishData")
+
+--loads module script
 local sunlightFish = require(FishData)
+
+--remote event for communications
 local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
---create inverntory for all players
---create inventory for individual players
+
+--create inventory for all players
 local playerInventories = {}
-
 local Players = game:GetService("Players")
-
 Players.PlayerAdded:Connect(function(player)
+    --create inventory for each players when they join server
 	playerInventories[player.UserId] = {}
 end)
 
@@ -20,7 +23,6 @@ fishingEvent.OnServerEvent:Connect(function(player)
 	local character = player.Character or player.CharacterAdded:Wait()
 	--check if character has equip fishingrod
 	local equipFishingRod = character:FindFirstChild("FishingRod")
-
 	if equipFishingRod then
 		print(`{player.Name} is fishing!`)
 		local randomSunlight = math.random(1, #sunlightFish)
