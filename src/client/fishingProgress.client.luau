@@ -14,6 +14,15 @@ local ProgressBarBackground = FishingUI:WaitForChild("ProgressBarBackground")
 local ProgressFill = ProgressBarBackground:WaitForChild("ProgressFill")
 local ProgressText = ProgressBarBackground:WaitForChild("ProgressText")
 
+--TweenService
+--(duration, constant speed, direction)
+local tweenInfo = TweenInfo.new(10, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+local fullBar = {
+	Size = UDim2.new(1, 0, 1, 0),
+}
+--stores progress bar animation by TweenService
+local ProgressTween = TweenService:Create(ProgressFill, tweenInfo, fullBar)
+
 --listen message from server
 FishingProgressEvent.OnClientEvent:Connect(function(message)
 	if message == "Start" then
