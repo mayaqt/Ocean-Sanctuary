@@ -10,15 +10,17 @@ local ProximityPrompt = FishingSpot:WaitForChild("ProximityPrompt")
 local isFishing = {}
 local pendingFish = {}
 --create inventory for all players
-local playerInventories = {}
+local Inventories = {}
 
 --loads module script
 local sunlightFish = require(FishData)
 
+local ServerStorage = game:GetService("ServerStorage")
+
 --detects player interaction
 ProximityPrompt.Triggered:Connect(function(player)
 	if pendingFish[player.UserId] then
-        table.insert(playerInventories[player.UserId], pendingFish[player.UserId])
+        table.insert(Inventories[player.UserId], pendingFish[player.UserId])
         pendingFish[player.UserId] = nil
         isFishing[player.UserId] = false
         ProximityPrompt.ActionText = "Start Fishing"
@@ -44,26 +46,5 @@ local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
 local Players = game:GetService("Players")
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
-	playerInventories[player.UserId] = {}
-end)
-
---OnServerEvent receives req from client
-fishingEvent.OnServerEvent:Connect(function(player)
-	--get the player's character
-	local character = player.Character or player.CharacterAdded:Wait()
-	--check if character has equip fishingrod
-	local equipFishingRod = character:FindFirstChild("FishingRod")
-	if equipFishingRod then
-		print(`{player.Name} is fishing!`)
-		local randomSunlight = math.random(1, #sunlightFish)
-		local selectedFish = sunlightFish[randomSunlight]
-		print(`captured {selectedFish.name}!`)
-
-		--passes the selectedFish from server to client
-		fishingEvent:FireClient(player, selectedFish)
-
-		table.insert(playerInventories[player.UserId], selectedFish)
-		local count = #playerInventories[player.UserId]
-		print(`inventory: {count}`)
-	end
+	Inventories[player.UserId] = {}
 end)
