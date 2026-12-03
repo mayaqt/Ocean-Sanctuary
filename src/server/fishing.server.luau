@@ -7,6 +7,7 @@ local ServerStorage = game:GetService("ServerStorage")
 --replicatedStorage service
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FishData = Shared:WaitForChild("FishData")
+local FishingProgressEvent = ReplicatedStorage:WaitForChild("FishingProgressEvent")
 --loads module script
 local sunlightFish = require(FishData)
 
@@ -46,6 +47,7 @@ ProximityPrompt.Triggered:Connect(function(player)
 			return
 		end
 		isFishing[player.UserId] = true
+		FishingProgressEvent.FireClient(player, "Start")
 		ProximityPrompt.Enabled = false
 		activeRods[player.UserId] = FishingRodTemplate:Clone()
 		activeRods[player.UserId].Parent = Workspace
@@ -53,6 +55,7 @@ ProximityPrompt.Triggered:Connect(function(player)
 		activeRods[player.UserId]:PivotTo(FishingSpot.CFrame)
 		--waits for 10 secs
 		task.wait(10)
+		FishingProgressEvent.FireClient(player, "Ready")
 		ProximityPrompt.Enabled = true
 		local randomSunlight = math.random(1, #sunlightFish)
 		local selectedFish = sunlightFish[randomSunlight]
