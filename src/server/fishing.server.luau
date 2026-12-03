@@ -38,6 +38,7 @@ ProximityPrompt.Triggered:Connect(function(player)
 		pendingFish[player.UserId] = nil
 		isFishing[player.UserId] = false
 		ProximityPrompt.ActionText = "Start Fishing"
+        FishingProgressEvent:FireClient(player, "Collected")
 		activeRods[player.UserId]:Destroy()
 		activeRods[player.UserId] = nil
 	else

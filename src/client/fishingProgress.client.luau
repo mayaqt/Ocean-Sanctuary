@@ -36,5 +36,7 @@ FishingProgressEvent.OnClientEvent:Connect(function(message)
 		ProgressText.Text = "Your fishing rod has captured something! Return to the dock to collect it."
 		ProgressTween:Cancel()
 		ProgressFill.Size = UDim2.new(1, 0, 1, 0)
+	elseif message == "Collected" then
+		ProgressBarBackground.Visible = false
 	end
 end)
