@@ -15,16 +15,14 @@ local Inventories = {}
 --loads module script
 local sunlightFish = require(FishData)
 
-local ServerStorage = game:GetService("ServerStorage")
-
 --detects player interaction
 ProximityPrompt.Triggered:Connect(function(player)
 	if pendingFish[player.UserId] then
-        table.insert(Inventories[player.UserId], pendingFish[player.UserId])
-        pendingFish[player.UserId] = nil
-        isFishing[player.UserId] = false
-        ProximityPrompt.ActionText = "Start Fishing"
-    else
+		table.insert(Inventories[player.UserId], pendingFish[player.UserId])
+		pendingFish[player.UserId] = nil
+		isFishing[player.UserId] = false
+		ProximityPrompt.ActionText = "Start Fishing"
+	else
 		--checks if player is already fishing
 		if isFishing[player.UserId] then
 			print(`{player.Name} is fishing`)
@@ -36,15 +34,18 @@ ProximityPrompt.Triggered:Connect(function(player)
 		local randomSunlight = math.random(1, #sunlightFish)
 		local selectedFish = sunlightFish[randomSunlight]
 		pendingFish[player.UserId] = selectedFish
-        ProximityPrompt.ActionText = "Collect Fish"
+		ProximityPrompt.ActionText = "Collect Fish"
 	end
 end)
-
---remote event for communications
-local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
 
 local Players = game:GetService("Players")
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
 	Inventories[player.UserId] = {}
 end)
+
+local ServerStorage = game:GetService("ServerStorage")
+local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
+local fishingRod = FishingRodTemplate:Clone()
+
+fishingRod.Parent = Workspace
