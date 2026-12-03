@@ -22,6 +22,8 @@ local fullBar = {
 }
 --stores progress bar animation by TweenService
 local ProgressTween = TweenService:Create(ProgressFill, tweenInfo, fullBar)
+--start animation
+ProgressTween:Play()
 
 --listen message from server
 FishingProgressEvent.OnClientEvent:Connect(function(message)
@@ -30,5 +32,9 @@ FishingProgressEvent.OnClientEvent:Connect(function(message)
 		--reset progress bar
 		ProgressFill.Size = UDim2.new(0, 0, 1, 0)
 		ProgressText.Text = "countdown"
+	elseif message == "Ready" then
+		ProgressText.Text = "Your fishing rod has captured something! Return to the dock to collect it."
+		ProgressTween:Cancel()
+		ProgressFill.Size = UDim2.new(1, 0, 1, 0)
 	end
 end)
