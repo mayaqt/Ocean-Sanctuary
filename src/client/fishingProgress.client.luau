@@ -1,6 +1,7 @@
 --services
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 
 --ReplicatedStorage
 local FishingProgressEvent = ReplicatedStorage:WaitForChild("FishingProgressEvent")
@@ -8,8 +9,8 @@ local FishingProgressEvent = ReplicatedStorage:WaitForChild("FishingProgressEven
 --Players
 local player = Players.LocalPlayer
 local PlayerGui = player:WaitForChild("PlayerGui")
-local FishingUi = PlayerGui:WaitForChild("FishingUi")
-local ProgressBarBackground = FishingUi:WaitForChild("ProgressBarBackground")
+local FishingUI = PlayerGui:WaitForChild("FishingUI")
+local ProgressBarBackground = FishingUI:WaitForChild("ProgressBarBackground")
 local ProgressFill = ProgressBarBackground:WaitForChild("ProgressFill")
 local ProgressText = ProgressBarBackground:WaitForChild("ProgressText")
 
@@ -17,7 +18,8 @@ local ProgressText = ProgressBarBackground:WaitForChild("ProgressText")
 FishingProgressEvent.OnClientEvent:Connect(function(message)
 	if message == "Start" then
 		ProgressBarBackground.Visible = true
-		ProgressFill.Reset = true
+		--reset progress bar
+		ProgressFill.Size = UDim2.new(0, 0, 1, 0)
 		ProgressText.Text = "countdown"
 	end
 end)
