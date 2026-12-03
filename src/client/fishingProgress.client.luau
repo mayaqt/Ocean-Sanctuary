@@ -31,7 +31,7 @@ FishingProgressEvent.OnClientEvent:Connect(function(message)
 		ProgressFill.Size = UDim2.new(0, 0, 1, 0)
 		--start animation
 		ProgressTween:Play()
-		ProgressText.Text = "countdown"
+		ProgressText.Text = "Fishing..."
 	elseif message == "Ready" then
 		ProgressText.Text = "Your fishing rod has captured something! Return to the dock to collect it."
 		ProgressTween:Cancel()
