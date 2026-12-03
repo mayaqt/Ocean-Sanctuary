@@ -19,8 +19,18 @@ Players.PlayerAdded:Connect(function(player)
 	local row = ((islandIndex - 1) % 2) + 1
 	local column = math.ceil(islandIndex / 2)
 	local xPosition = (column - 1) * islandSpacingX
+	local zPosition
+	if row == 1 then
+		zPosition = -300
+	else
+		zPosition = 300
+	end
+	local islandPosition = Vector3.new(xPosition, 0, zPosition)
+	--convert the position to CFrame
+	local islandCFrame = CFrame.new(islandPosition)
 	local cloneIsland = IslandTemplate:Clone()
 	cloneIsland.Parent = PlayerIslands
 	cloneIsland.Name = player.Name .. "'s Island"
-	cloneIsland:PivotTo(IslandTemplate.CFrame)
+	--pivot only accepts CFrame
+	cloneIsland:PivotTo(islandCFrame)
 end)
