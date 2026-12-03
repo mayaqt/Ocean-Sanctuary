@@ -11,9 +11,12 @@ local isFishing = {}
 local pendingFish = {}
 --create inventory for all players
 local Inventories = {}
-
 --loads module script
 local sunlightFish = require(FishData)
+
+local ServerStorage = game:GetService("ServerStorage")
+local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
+local fishingRod = FishingRodTemplate:Clone()
 
 --detects player interaction
 ProximityPrompt.Triggered:Connect(function(player)
@@ -29,6 +32,9 @@ ProximityPrompt.Triggered:Connect(function(player)
 			return
 		end
 		isFishing[player.UserId] = true
+		fishingRod.Parent = Workspace
+		--moves clone to the same position as fishingspot
+		fishingRod:PivotTo(FishingSpot.CFrame)
 		--waits for 10 secs
 		task.wait(10)
 		local randomSunlight = math.random(1, #sunlightFish)
@@ -43,9 +49,3 @@ Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
 	Inventories[player.UserId] = {}
 end)
-
-local ServerStorage = game:GetService("ServerStorage")
-local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
-local fishingRod = FishingRodTemplate:Clone()
-
-fishingRod.Parent = Workspace
