@@ -1,22 +1,30 @@
---listens for requests
+--services
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+--replicatedStorage service
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FishData = Shared:WaitForChild("FishData")
 
-local Workspace = game:GetService("Workspace")
+--workspace service
 local Island = Workspace:WaitForChild("Island")
 local FishingSpot = Island:WaitForChild("FishingSpot")
 local ProximityPrompt = FishingSpot:WaitForChild("ProximityPrompt")
+
+--ServerStorage service
+local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
+local fishingRod = FishingRodTemplate:Clone()
+
+--arrays
 local isFishing = {}
 local pendingFish = {}
 --create inventory for all players
 local Inventories = {}
+
 --loads module script
 local sunlightFish = require(FishData)
-
-local ServerStorage = game:GetService("ServerStorage")
-local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
-local fishingRod = FishingRodTemplate:Clone()
 
 --detects player interaction
 ProximityPrompt.Triggered:Connect(function(player)
@@ -44,7 +52,6 @@ ProximityPrompt.Triggered:Connect(function(player)
 	end
 end)
 
-local Players = game:GetService("Players")
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
 	Inventories[player.UserId] = {}
