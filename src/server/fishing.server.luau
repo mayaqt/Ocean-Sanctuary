@@ -14,5 +14,11 @@ fishingEvent.OnServerEvent:Connect(function(player)
 
 	if equipFishingRod then
 		print(`{player.Name} is fishing!`)
+		local randomSunlight = math.random(1, #sunlightFish)
+		local selectedFish = sunlightFish[randomSunlight]
+		print(`captured {selectedFish.name}!`)
+
+		--passes the selectedFish from server to client
+		fishingEvent:FireClient(player, selectedFish)
 	end
 end)

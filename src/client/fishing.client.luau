@@ -35,3 +35,8 @@ character.ChildAdded:Connect(function(child)
 		connectFishingRod(fishingRod)
 	end
 end)
+
+--client receives selectedFish from server
+fishingEvent.OnClientEvent:Connect(function(selectedFish)
+	print(`You caught {selectedFish.name}!`)
+end)
