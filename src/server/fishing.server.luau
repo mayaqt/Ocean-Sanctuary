@@ -1,5 +1,8 @@
 --listens for requests
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FishData = Shared:WaitForChild("FishData")
+local sunlightFish = require(FishData)
 local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
 
 --OnServerEvent receives req from client
