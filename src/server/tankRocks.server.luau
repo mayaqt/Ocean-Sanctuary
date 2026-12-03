@@ -13,7 +13,7 @@ for i = 1, rockCount do
 	rock.Size = Vector3.new(rockSize, rockSize * 0.6, rockSize * 0.8)
 	rock.Material = Enum.Material.Rock
 	rock.Color = Color3.fromRGB(rockColor, rockColor, rockColor)
-	rock.Position = Vector3.new(math.random(-6, 6), 1, math.random(-3, 3))
+	rock.Position = Vector3.new(math.random(-6, 6), 4, math.random(-3, 3))
 	rock.Anchored = true
 	rock.Parent = FishTank
 end
