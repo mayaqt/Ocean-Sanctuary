@@ -47,7 +47,7 @@ ProximityPrompt.Triggered:Connect(function(player)
 		activeRods[player.UserId] = FishingRodTemplate:Clone()
 		activeRods[player.UserId].Parent = Workspace
 		--moves clone to the same position as fishingspot
-		activeRods[player.UsedId]:PivotTo(FishingSpot.CFrame)
+		activeRods[player.UserId]:PivotTo(FishingSpot.CFrame)
 		--waits for 10 secs
 		task.wait(10)
 		local randomSunlight = math.random(1, #sunlightFish)
