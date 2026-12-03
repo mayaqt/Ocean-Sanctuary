@@ -16,6 +16,9 @@ local islandSpacingX = 110
 --Players
 Players.PlayerAdded:Connect(function(player)
 	islandIndex += 1
+	local row = ((islandIndex - 1) % 2) + 1
+	local column = math.ceil(islandIndex / 2)
+	local xPosition = (column - 1) * islandSpacingX
 	local cloneIsland = IslandTemplate:Clone()
 	cloneIsland.Parent = PlayerIslands
 	cloneIsland.Name = player.Name .. "'s Island"
