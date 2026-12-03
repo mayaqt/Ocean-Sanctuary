@@ -17,13 +17,13 @@ local ProximityPrompt = FishingSpot:WaitForChild("ProximityPrompt")
 
 --ServerStorage service
 local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
-local fishingRod = FishingRodTemplate:Clone()
 
 --arrays
 local isFishing = {}
 local pendingFish = {}
 --create inventory for all players
 local Inventories = {}
+local activeRods = {}
 
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
@@ -44,9 +44,10 @@ ProximityPrompt.Triggered:Connect(function(player)
 			return
 		end
 		isFishing[player.UserId] = true
-		fishingRod.Parent = Workspace
+		activeRods[player.UserId] = FishingRodTemplate:Clone()
+		activeRods[player.UserId].Parent = Workspace
 		--moves clone to the same position as fishingspot
-		fishingRod:PivotTo(FishingSpot.CFrame)
+		activeRods[player.UsedId]:PivotTo(FishingSpot.CFrame)
 		--waits for 10 secs
 		task.wait(10)
 		local randomSunlight = math.random(1, #sunlightFish)
