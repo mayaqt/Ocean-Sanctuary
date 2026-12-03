@@ -7,6 +7,8 @@ local ServerStorage = game:GetService("ServerStorage")
 --replicatedStorage service
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FishData = Shared:WaitForChild("FishData")
+--loads module script
+local sunlightFish = require(FishData)
 
 --workspace service
 local Island = Workspace:WaitForChild("Island")
@@ -23,8 +25,10 @@ local pendingFish = {}
 --create inventory for all players
 local Inventories = {}
 
---loads module script
-local sunlightFish = require(FishData)
+Players.PlayerAdded:Connect(function(player)
+	--create inventory for each players when they join server
+	Inventories[player.UserId] = {}
+end)
 
 --detects player interaction
 ProximityPrompt.Triggered:Connect(function(player)
@@ -50,9 +54,4 @@ ProximityPrompt.Triggered:Connect(function(player)
 		pendingFish[player.UserId] = selectedFish
 		ProximityPrompt.ActionText = "Collect Fish"
 	end
-end)
-
-Players.PlayerAdded:Connect(function(player)
-	--create inventory for each players when they join server
-	Inventories[player.UserId] = {}
 end)
