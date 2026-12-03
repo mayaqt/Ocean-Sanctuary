@@ -61,7 +61,11 @@ end)
 
 --when player leaves the game
 Players.PlayerRemoving:Connect(function(player)
-    if activeRods[player.UserId] then
-        activeRods[player.UserId]:Destroy()
-    end
+	if activeRods[player.UserId] then
+		activeRods[player.UserId]:Destroy()
+		activeRods[player.UserId] = nil
+		isFishing[player.UserId] = nil
+		pendingFish[player.UserId] = nil
+		Inventories[player.UserId] = nil
+	end
 end)
