@@ -4,5 +4,12 @@ local fishingEvent = ReplicatedStorage:FindFirstChild("FishingEvent")
 
 --OnServerEvent receives req from client
 fishingEvent.OnServerEvent:Connect(function(player)
-	print(`{player.Name} is fishing!`)
+	--get the player's character
+	local character = player.Character or player.CharacterAdded:Wait()
+	--check if character has equip fishingrod
+	local equipFishingRod = character:FindFirstChild("FishingRod")
+
+	if equipFishingRod then
+		print(`{player.Name} is fishing!`)
+	end
 end)
