@@ -58,3 +58,10 @@ ProximityPrompt.Triggered:Connect(function(player)
 		ProximityPrompt.ActionText = "Collect Fish"
 	end
 end)
+
+--when player leaves the game
+Players.PlayerRemoving:Connect(function(player)
+    if activeRods[player.UserId] then
+        activeRods[player.UserId]:Destroy()
+    end
+end)
