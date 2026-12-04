@@ -12,6 +12,7 @@ local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
 
 local islandIndex = 0
 local islandSpacingX = 110
+local playerIslands = {}
 
 --Players
 Players.PlayerAdded:Connect(function(player)
@@ -33,4 +34,13 @@ Players.PlayerAdded:Connect(function(player)
 	cloneIsland.Name = player.Name .. "'s Island"
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame)
+	playerIslands[player.UserId] = cloneIsland
+end)
+
+--when player leaves the game
+Players.PlayerRemoving:Connect(function(player)
+	if playerIslands[player.UserId] then
+		playerIslands[player.UserId]:Destroy()
+		playerIslands[player.UserId] = nil
+	end
 end)
