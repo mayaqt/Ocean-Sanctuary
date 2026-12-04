@@ -46,6 +46,7 @@ Players.PlayerAdded:Connect(function(player)
 	end)
 
 	if player.Character then
+		player.Character:WaitForChild("HumanoidRootPart")
 	end
 end)
 
