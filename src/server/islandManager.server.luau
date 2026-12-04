@@ -48,9 +48,9 @@ Players.PlayerAdded:Connect(function(player)
 			playerIsland = island
 			break
 		end
-		if playerIsland then
-			print(`playerIsland: {playerIsland.Name}`)
-		end
+	end
+	if playerIsland then
+		print(`playerIsland: {playerIsland.Name}`)
 	end
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
