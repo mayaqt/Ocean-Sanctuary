@@ -40,6 +40,9 @@ end)
 
 --player interaction in their own island
 ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
+	if prompt.Parent.Name ~= "FishingSpot" then
+		return
+	end
 	local island = prompt:FindFirstAncestorWhichIsA("Model")
 	if island then
 		if island:GetAttribute("OwnerUserId") == player.UserId then
