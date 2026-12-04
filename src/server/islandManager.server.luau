@@ -40,13 +40,15 @@ Players.PlayerAdded:Connect(function(player)
 	playerIslands[player.UserId] = cloneIsland
 
 	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn")
+	--baru nak add character
 	player.CharacterAdded:Connect(function(character)
 		character:WaitForChild("HumanoidRootPart")
 		character:PivotTo(IslandSpawn.CFrame)
 	end)
-
+	--character is already added
 	if player.Character then
 		player.Character:WaitForChild("HumanoidRootPart")
+		player.Character:PivotTo(IslandSpawn.CFrame)
 	end
 end)
 
