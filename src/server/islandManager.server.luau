@@ -39,12 +39,12 @@ Players.PlayerAdded:Connect(function(player)
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
 	playerIslands[player.UserId] = cloneIsland
 	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn")
-	player.CharacterAdded:Connect(function(character)
-		character:FindFirstChild("HumanoidRootPart")
-		if player.Character then
+	if player.Character then
+		player.CharacterAdded:Connect(function(character)
+			character:WaitForChild("HumanoidRootPart")
 			character:PivotTo(IslandSpawn.CFrame)
-		end
-	end)
+		end)
+	end
 end)
 
 --when player leaves the game
