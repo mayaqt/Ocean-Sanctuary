@@ -38,6 +38,13 @@ Players.PlayerAdded:Connect(function(player)
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
 	playerIslands[player.UserId] = cloneIsland
+	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn")
+	player.CharacterAdded:Connect(function(character)
+		character:FindFirstChild("HumanoidRootPart")
+		if player.Character then
+			character:PivotTo(IslandSpawn.CFrame)
+		end
+	end)
 end)
 
 --when player leaves the game
