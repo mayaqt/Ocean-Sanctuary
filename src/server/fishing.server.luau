@@ -48,6 +48,10 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		if island:GetAttribute("OwnerUserId") == player.UserId then
 			print(`{island.Name} owns this island`)
 			local FishingSpot = prompt.Parent
+			--checks player's inventories exist or not
+			if not Inventories[player.UserId] then
+				return
+			end
 			if pendingFish[player.UserId] then
 				table.insert(Inventories[player.UserId], pendingFish[player.UserId])
 				pendingFish[player.UserId] = nil
