@@ -23,10 +23,10 @@ Players.PlayerAdded:Connect(function(player)
 	local zPosition
 	local islandAngles
 	if row == 1 then
-		zPosition = -300
+		zPosition = -100
 		islandAngles = CFrame.Angles(0, 0, 0)
 	else
-		zPosition = 300
+		zPosition = 100
 		islandAngles = CFrame.Angles(0, math.rad(180), 0)
 	end
 	local islandPosition = Vector3.new(xPosition, 0, zPosition)
