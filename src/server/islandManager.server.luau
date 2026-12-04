@@ -35,6 +35,23 @@ Players.PlayerAdded:Connect(function(player)
 	local cloneIsland = IslandTemplate:Clone()
 	cloneIsland.Parent = PlayerIslands
 	cloneIsland.Name = player.Name .. "'s Island"
+	--making the player can only interact with their island
+	--setting the island's id same as the player's id
+	cloneIsland:SetAttribute("OwnerUserId", player.UserId)
+	--retrieve all islands under PlayerIslands
+	local islands = PlayerIslands:GetChildren()
+	local playerIsland = nil
+	for _, island in ipairs(islands) do
+		--checks all islands for the matching player's id
+		if island:GetAttribute("OwnerUserId") == player.UserId then
+			print(`Found player's island: {island.Name}`)
+			playerIsland = island
+			break
+		end
+		if playerIsland then
+			print(`playerIsland: {playerIsland.Name}`)
+		end
+	end
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
 	playerIslands[player.UserId] = cloneIsland
