@@ -21,14 +21,17 @@ Players.PlayerAdded:Connect(function(player)
 	local column = math.ceil(islandIndex / 2)
 	local xPosition = (column - 1) * islandSpacingX
 	local zPosition
+	local islandAngles
 	if row == 1 then
 		zPosition = -300
+		islandAngles = CFrame.Angles(0, 0, 0)
 	else
 		zPosition = 300
+		islandAngles = CFrame.Angles(0, math.rad(180), 0)
 	end
 	local islandPosition = Vector3.new(xPosition, 0, zPosition)
 	--convert the position to CFrame
-	local islandCFrame = CFrame.new(islandPosition)
+	local islandCFrame = CFrame.new(islandPosition * islandAngles)
 	local cloneIsland = IslandTemplate:Clone()
 	cloneIsland.Parent = PlayerIslands
 	cloneIsland.Name = player.Name .. "'s Island"
