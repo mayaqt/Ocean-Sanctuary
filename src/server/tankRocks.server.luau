@@ -17,3 +17,5 @@ for i = 1, rockCount do
 	rock.Anchored = true
 	rock.Parent = FishTank
 end
+
+print(`testing rocks`)
