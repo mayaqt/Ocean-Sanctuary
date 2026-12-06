@@ -8,7 +8,7 @@
       "Shared": {
         "$path": "src/shared"
       },
-      "FishingEvent": {
+      "FishingProgressEvent": {
         "$className": "RemoteEvent"
       }
     },
