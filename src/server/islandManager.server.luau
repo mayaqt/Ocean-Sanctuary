@@ -42,8 +42,13 @@ Players.PlayerAdded:Connect(function(player)
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
 	playerIslands[player.UserId] = cloneIsland
-
-	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn")
+	
+	--searches IslandSpawn for 10sec
+	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn", 10)
+	if not IslandSpawn then
+		warn(`IslandSpawn missing from {cloneIsland.Name}`)
+		return
+	end
 	--baru nak add character
 	player.CharacterAdded:Connect(function(character)
 		character:WaitForChild("HumanoidRootPart")
