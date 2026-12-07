@@ -44,42 +44,47 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		return
 	end
 	local island = prompt:FindFirstAncestorWhichIsA("Model")
-	if island then
-		if island:GetAttribute("OwnerUserId") == player.UserId then
-			print(`{island.Name} owns this island`)
-			local FishingSpot = prompt.Parent
-			--checks player's inventories exist or not
-			if not Inventories[player.UserId] then
-				return
-			end
-			if pendingFish[player.UserId] then
-				table.insert(Inventories[player.UserId], pendingFish[player.UserId])
-				pendingFish[player.UserId] = nil
-				isFishing[player.UserId] = false
-				prompt.ActionText = "Start Fishing"
-				FishingProgressEvent:FireClient(player, "Collected")
-				activeRods[player.UserId]:Destroy()
-				activeRods[player.UserId] = nil
-			else
-				--checks if player is already fishing
-				if isFishing[player.UserId] then
-					print(`{player.Name} is fishing`)
-					return
-				end
-				isFishing[player.UserId] = true
-				FishingProgressEvent:FireClient(player, "Start")
-				activeRods[player.UserId] = FishingRodTemplate:Clone()
-				activeRods[player.UserId].Parent = Workspace
-				--moves clone to the same position as fishingspot
-				activeRods[player.UserId]:PivotTo(FishingSpot.CFrame)
-				--waits for 10 secs
-				task.wait(10)
-				FishingProgressEvent:FireClient(player, "Ready")
-				local randomSunlight = math.random(1, #sunlightFish)
-				local selectedFish = sunlightFish[randomSunlight]
-				pendingFish[player.UserId] = selectedFish
-				prompt.ActionText = "Collect Fish"
-			end
+
+	if not island then
+		return
+	end
+
+	if island:GetAttribute("OwnerUserId") ~= player.UserId then
+		return
+	end
+
+	print(`{island.Name} owns this island`)
+	local FishingSpot = prompt.Parent
+	--checks player's inventories exist or not
+	if not Inventories[player.UserId] then
+		return
+	end
+	if pendingFish[player.UserId] then
+		table.insert(Inventories[player.UserId], pendingFish[player.UserId])
+		pendingFish[player.UserId] = nil
+		isFishing[player.UserId] = false
+		prompt.ActionText = "Start Fishing"
+		FishingProgressEvent:FireClient(player, "Collected")
+		activeRods[player.UserId]:Destroy()
+		activeRods[player.UserId] = nil
+	else
+		--checks if player is already fishing
+		if isFishing[player.UserId] then
+			print(`{player.Name} is fishing`)
+			return
 		end
+		isFishing[player.UserId] = true
+		FishingProgressEvent:FireClient(player, "Start")
+		activeRods[player.UserId] = FishingRodTemplate:Clone()
+		activeRods[player.UserId].Parent = Workspace
+		--moves clone to the same position as fishingspot
+		activeRods[player.UserId]:PivotTo(FishingSpot.CFrame)
+		--waits for 10 secs
+		task.wait(10)
+		FishingProgressEvent:FireClient(player, "Ready")
+		local randomSunlight = math.random(1, #sunlightFish)
+		local selectedFish = sunlightFish[randomSunlight]
+		pendingFish[player.UserId] = selectedFish
+		prompt.ActionText = "Collect Fish"
 	end
 end)
