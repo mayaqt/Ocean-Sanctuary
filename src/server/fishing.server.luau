@@ -86,7 +86,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			carriedFishModels[player.UserId].Parent = character
 			local primaryPart = carriedFishModels[player.UserId].PrimaryPart
 			--making the fish move
-			for _, part in ipairs(carriedFishModels[player.UserId]:GetChildred()) do
+			for _, part in ipairs(carriedFishModels[player.UserId]:GetChildren()) do
 				--unanchor every fish part
 				if part:IsA("BasePart") then
 					part.Anchored = false
@@ -100,7 +100,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 					end
 				end
 				--prevent fish from bumping into object/player
-				part.Collide = false
+				part.CanCollide = false
 				--prevent fish from adding weight
 				part.Massless = true
 			end
