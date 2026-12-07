@@ -68,6 +68,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		else
 			Inventories[player.UserId][fish.id] = 1
 		end
+		print(`{fish.name}: {Inventories[player.UserId][fish.id]}`)
 		pendingFish[player.UserId] = nil
 		isFishing[player.UserId] = false
 		prompt.ActionText = "Start Fishing"
