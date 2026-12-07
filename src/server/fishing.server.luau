@@ -9,6 +9,7 @@ local ProximityPromptService = game:GetService("ProximityPromptService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FishData = Shared:WaitForChild("FishData")
 local FishingProgressEvent = ReplicatedStorage:WaitForChild("FishingProgressEvent")
+local FishModels = ReplicatedStorage:WaitForChild("Fish Models")
 --loads module script
 local sunlightFish = require(FishData)
 
@@ -21,6 +22,8 @@ local pendingFish = {}
 --create inventory for all players
 local Inventories = {}
 local activeRods = {}
+local carriedFish = {}
+local carriedFishModels = {}
 
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
@@ -32,6 +35,10 @@ Players.PlayerRemoving:Connect(function(player)
 	if activeRods[player.UserId] then
 		activeRods[player.UserId]:Destroy()
 		activeRods[player.UserId] = nil
+	end
+	if carriedFishModels[player.UserId] then
+		carriedFishModels[player.UserId]:Destroy()
+		carriedFish[player.UserId] = nil
 	end
 	isFishing[player.UserId] = nil
 	pendingFish[player.UserId] = nil
@@ -69,7 +76,25 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			Inventories[player.UserId][fish.id] = 1
 		end
 		print(`{fish.name}: {Inventories[player.UserId][fish.id]}`)
+
+		carriedFish[player.UserId] = fish
+		local character = player.Character
+		local fishModel = fishModels:FindFirstChild(fish.id)
+		--making the character toh hold the fish
+		if character and fishModel then
+			carriedFishModels[player.UserId] = fishModel:Clone()
+			carriedFishModels[player.UserId].Parent = character
+		else
+			warn(`Fish model not found for (fish.name)`)
+		end
+
 		pendingFish[player.UserId] = nil
+
+		--player cant start fishing while carrying fish
+		if carriedFish[player.UserId] then
+			return
+		end
+
 		isFishing[player.UserId] = false
 		prompt.ActionText = "Start Fishing"
 		FishingProgressEvent:FireClient(player, "Collected")
