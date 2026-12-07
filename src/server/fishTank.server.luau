@@ -16,5 +16,5 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		return
 	end
 
-	print(`This fish tank is in {island.Name}'s island.`)
+	print(`This fish tank is in {island.Name}.`)
 end)
