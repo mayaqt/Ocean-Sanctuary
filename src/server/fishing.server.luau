@@ -82,6 +82,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			return
 		end
 		isFishing[player.UserId] = true
+		prompt.Enabled = false
 		FishingProgressEvent:FireClient(player, "Start")
 		activeRods[player.UserId] = FishingRodTemplate:Clone()
 		activeRods[player.UserId].Parent = Workspace
@@ -94,5 +95,6 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		local selectedFish = sunlightFish[randomSunlight]
 		pendingFish[player.UserId] = selectedFish
 		prompt.ActionText = "Collect Fish"
+		prompt.Enabled = true
 	end
 end)
