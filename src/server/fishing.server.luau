@@ -60,7 +60,14 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		return
 	end
 	if pendingFish[player.UserId] then
-		table.insert(Inventories[player.UserId], pendingFish[player.UserId])
+		--stores caught fish in var
+		local fish = pendingFish[player.UserId]
+		--checks number of fish in inventory and update quantity
+		if Inventories[player.UserId][fish.id] then
+			Inventories[player.UserId][fish.id] += 1
+		else
+			Inventories[player.UserId][fish.id] = 1
+		end
 		pendingFish[player.UserId] = nil
 		isFishing[player.UserId] = false
 		prompt.ActionText = "Start Fishing"
