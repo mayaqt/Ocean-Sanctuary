@@ -99,6 +99,10 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 						weld.Parent = primaryPart
 					end
 				end
+				--prevent fish from bumping into object/player
+				part.Collide = false
+				--prevent fish from adding weight
+				part.Massless = true
 			end
 		else
 			warn(`Fish model not found for (fish.name)`)
