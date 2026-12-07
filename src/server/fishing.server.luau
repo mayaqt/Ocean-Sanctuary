@@ -79,11 +79,27 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 
 		carriedFish[player.UserId] = fish
 		local character = player.Character
-		local fishModel = fishModels:FindFirstChild(fish.id)
+		local fishModel = FishModels:FindFirstChild(fish.id)
 		--making the character toh hold the fish
 		if character and fishModel then
 			carriedFishModels[player.UserId] = fishModel:Clone()
 			carriedFishModels[player.UserId].Parent = character
+			local primaryPart = carriedFishModels[player.UserId].PrimaryPart
+			--making the fish move
+			for _, part in ipairs(carriedFishModels[player.UserId]:GetChildred()) do
+				--unanchor every fish part
+				if part:IsA("BasePart") then
+					part.Anchored = false
+
+					if part ~= primaryPart then
+						--connect all fish part to the primary part
+						local weld = Instance.new("WeldConstraint")
+						weld.Part0 = primaryPart
+						weld.Part1 = part
+						weld.Parent = primaryPart
+					end
+				end
+			end
 		else
 			warn(`Fish model not found for (fish.name)`)
 		end
