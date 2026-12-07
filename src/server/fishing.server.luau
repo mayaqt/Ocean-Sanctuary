@@ -111,9 +111,9 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		pendingFish[player.UserId] = nil
 
 		--player cant start fishing while carrying fish
-		if carriedFish[player.UserId] then
-			return
-		end
+		-- if carriedFish[player.UserId] then
+		-- 	return
+		-- end
 
 		isFishing[player.UserId] = false
 		prompt.ActionText = "Start Fishing"
