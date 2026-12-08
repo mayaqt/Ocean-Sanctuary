@@ -38,11 +38,11 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 	if carriedFishModels[player.UserId] then
 		carriedFishModels[player.UserId]:Destroy()
-		carriedFish[player.UserId] = nil
 	end
 	isFishing[player.UserId] = nil
 	pendingFish[player.UserId] = nil
 	Inventories[player.UserId] = nil
+	carriedFish[player.UserId] = nil
 end)
 
 --player interaction in their own island
@@ -114,7 +114,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 				weld.Parent = head
 			end
 		else
-			warn(`Fish model not found for (fish.name)`)
+			warn(`Fish model not found for {fish.name}`)
 		end
 
 		pendingFish[player.UserId] = nil
