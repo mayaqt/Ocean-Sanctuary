@@ -83,7 +83,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		local animator = humanoid:FindFirstChild("Animator")
 		--create animation instance with the animation id
 		local fishCarryAnimation = Instance.new("Animation")
-		fishCarryAnimation.AnimationId = "rbxassetid://110509569874423"
+		fishCarryAnimation.AnimationId = "rbxassetid://116174091171903"
 		--loads and plays animation
 		local fishCarryTrack = animator:LoadAnimation(fishCarryAnimation)
 		fishCarryTrack:Play()
