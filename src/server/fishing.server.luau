@@ -104,6 +104,14 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 				--prevent fish from adding weight
 				part.Massless = true
 			end
+			local head = character:FindFirstChild("Head")
+			if head then
+				carriedFishModels[player.UserId]:PivotTo(head.CFrame * CFrame.new(0, 2.5, 0))
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = head
+				weld.Part1 = primaryPart
+				weld.Parent = head
+			end
 		else
 			warn(`Fish model not found for (fish.name)`)
 		end
