@@ -98,12 +98,13 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 						weld.Part1 = part
 						weld.Parent = primaryPart
 					end
+					--prevent fish from bumping into object/player
+					part.CanCollide = false
+					--prevent fish from adding weight
+					part.Massless = true
 				end
-				--prevent fish from bumping into object/player
-				part.CanCollide = false
-				--prevent fish from adding weight
-				part.Massless = true
 			end
+			--weld the fish to the player's head (will move following the character)
 			local head = character:FindFirstChild("Head")
 			if head then
 				carriedFishModels[player.UserId]:PivotTo(head.CFrame * CFrame.new(0, 2.5, 0))
