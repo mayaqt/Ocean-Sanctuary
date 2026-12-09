@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
 
 --replicatedStorage service
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -46,43 +47,6 @@ Players.PlayerRemoving:Connect(function(player)
 	Inventories[player.UserId] = nil
 	carriedFish[player.UserId] = nil
 end)
-
-local function swimFish(fish, water)
-	local size = water.Size
-	local position = water.Position
-	--swimming in a loop
-	while fish.Parent do
-		--choose a random position inside the water
-		local randomPosition = Vector3.new(
-			position.X + math.random(-size.X / 2, size.X / 2),
-			position.Y + math.random(-size.Y / 2, size.Y / 2),
-			position.Z + math.random(-size.Z / 2, size.Z / 2)
-		)
-
-		--get the fish's current position
-		local currentPosition = fish:GetPivot().Position
-		--make fish face its destination
-		local targetCFrame = CFrame.lookAt(currentPosition, randomPosition)
-		--create a CFrameValue to animate the fish
-		local cframeValue = Instance.new("CFrameValue")
-		cframeValue.Value = fish:GetPivot()
-		cframeValue.Changed:Connect(function(newCFrame)
-			if fish.Parent then
-				fish:PivotTo(newCFrame)
-			end
-		end)
-
-		local tween = TweenService:Create(
-			cframeValue,
-			TweenInfo.new(3, Enum.EasingStyle.Linear),
-			{ Value = CFrame.lookAt(randomPosition, randomPosition + (randomPosition - currentPosition).Unit) }
-		)
-
-		tween:Play()
-		tween.Completed:Wait()
-		cframeValue:Destroy()
-	end
-end
 
 --player interaction in their own island
 ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
