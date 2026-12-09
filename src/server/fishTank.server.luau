@@ -2,7 +2,7 @@
 local ProximityPromptService = game:GetService("ProximityPromptService")
 
 ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
-	if prompt.Name ~= "ManageTankPrompt" then
+	if prompt.Parent.Name ~= "FishingSpot" and prompt.Name ~= "ManageTankPrompt" then
 		return
 	end
 
