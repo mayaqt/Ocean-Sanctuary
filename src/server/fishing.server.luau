@@ -50,7 +50,7 @@ end)
 local function swimFish(fish, water)
 	local size = water.Size
 	local position = water.Position
-
+	--swimming in a loop
 	while fish.Parent do
 		--choose a random position inside the water
 		local randomPosition = Vector3.new(
@@ -138,6 +138,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 		--positions the fish in the middle of the water
 		placedFish:PivotTo(water.CFrame)
+		--lets fish swim independently w/out stopping
+		task.spawn(swimFish, placedFish, water)
 		--update the tank's fish count
 		fishTank:SetAttribute("FishCount", fishCount + 1)
 
