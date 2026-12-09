@@ -4,7 +4,6 @@ local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
-local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
 --replicatedStorage service
