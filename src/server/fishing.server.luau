@@ -103,6 +103,25 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		--update the tank's fish count
 		fishTank:SetAttribute("FishCount", fishCount + 1)
 
+		--removes one fish from inventory
+		Inventories[player.UserId][fish.id] -= 1
+
+		if Inventories[player.UserId][fish.id] <= 0 then
+			Inventories[player.UserId][fish.id] = nil
+		end
+		--removes the fish from the player's head
+		if carriedFishModels[player.UserId] then
+			carriedFishModels[player.UserId]:Destroy()
+			carriedFishModels[player.UserId] = nil
+		end
+		--stops the carrying animation
+		if carriedFishTracks[player.UserId] then
+			carriedFishTracks[player.UserId]:Stop()
+			carriedFishTracks[player.UserId] = nil
+		end
+		--clears carried fish record
+		carriedFish[player.UserId] = nil
+		print(`{fish.name} is in the tank`)
 		print(`This fish tank is in {island.Name}.`)
 		return
 	end
