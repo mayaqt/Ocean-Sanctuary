@@ -217,6 +217,12 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		activeRods[player.UserId]:Destroy()
 		activeRods[player.UserId] = nil
 	else
+		--prevents player from fishing while carrying a fish
+		if carriedFish[player.UserId] then
+			print(`Place your fish in a tank before fishing again.`)
+			return
+		end
+
 		--checks if player is already fishing
 		if isFishing[player.UserId] then
 			print(`{player.Name} is fishing`)
