@@ -24,6 +24,7 @@ local Inventories = {}
 local activeRods = {}
 local carriedFish = {}
 local carriedFishModels = {}
+local carriedFishTracks = {}
 
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
@@ -68,9 +69,17 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 
 		local capacity = fishTank:GetAttribute("Capacity")
 		local fishCount = fishTank:GetAttribute("FishCount")
-		if fishCount >= capacity then 
+		if fishCount >= capacity then
 			print(`Your fish tank is full!`)
-			return 
+			return
+		end
+		--gets the fish the player is carrying
+		local fish = carriedFish[player.UserId]
+		--finds original fish model
+		local fishModel = FishModels:FindFirstChild(fish.id)
+		if not fishModel then
+			warn(`Fish model not found for (fish.name)`)
+			return
 		end
 
 		print(`This fish tank is in {island.Name}.`)
@@ -113,6 +122,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		fishCarryAnimation.AnimationId = "rbxassetid://116174091171903"
 		--loads and plays animation
 		local fishCarryTrack = animator:LoadAnimation(fishCarryAnimation)
+		--saves animation track to player
+		carriedFishTracks[player.UserId] = fishCarryTrack
 		fishCarryTrack:Play()
 
 		local fishModel = FishModels:FindFirstChild(fish.id)
