@@ -100,6 +100,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 		--positions the fish in the middle of the water
 		placedFish:PivotTo(water.CFrame)
+		--update the tank's fish count
+		fishTank:SetAttribute("FishCount", fishCount + 1)
 
 		print(`This fish tank is in {island.Name}.`)
 		return
