@@ -54,10 +54,15 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		local fishTank = prompt:FindFirstAncestorWhichIsA("Model")
 		local island = fishTank.Parent
 
-		if not island then 
+		if not island then
 			return
 		end
 		if island:GetAttribute("OwnerUserId") ~= player.UserId then
+			return
+		end
+		--checks if player is carrying fish
+		if not carriedFish[player.UserId] then
+			print(`You are not carrying a fish.`)
 			return
 		end
 		print(`This fish tank is in {island.Name}.`)
