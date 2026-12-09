@@ -65,6 +65,14 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			print(`You are not carrying a fish.`)
 			return
 		end
+
+		local capacity = fishTank:GetAttribute("Capacity")
+		local fishCount = fishTank:GetAttribute("FishCount")
+		if fishCount >= capacity then 
+			print(`Your fish tank is full!`)
+			return 
+		end
+
 		print(`This fish tank is in {island.Name}.`)
 		return
 	end
