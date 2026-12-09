@@ -81,6 +81,25 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			warn(`Fish model not found for (fish.name)`)
 			return
 		end
+		--gets tank's fish folder and water part
+		local placedFishFolder = fishTank:FindFirstChild("PlacedFish")
+		local water = fishTank:FindFirstChild("Water_Inside")
+		if not placedFishFolder or not water then
+			warn(`Missing PlacedFish folder or Water_inside part!`)
+			return
+		end
+		--creates a copy of fish inside the tank
+		local placedFish = fishModel:Clone()
+		placedFish.Parent = placedFishFolder
+		--prevents fish from falling
+		for _, part in ipairs(placedFish:GetDescendants()) do
+			if part:IsA("BasePart") then
+				part.Anchored = true
+				part.CanCollide = false
+			end
+		end
+		--positions the fish in the middle of the water
+		placedFish:PivotTo(water.CFrame)
 
 		print(`This fish tank is in {island.Name}.`)
 		return
