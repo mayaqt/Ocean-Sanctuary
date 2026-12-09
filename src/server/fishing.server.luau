@@ -47,7 +47,7 @@ end)
 
 --player interaction in their own island
 ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
-	if prompt.Parent.Name ~= "FishingSpot" then
+	if prompt.Parent.Name ~= "FishingSpot" and prompt.Name ~= "ManageTankPrompt" then
 		return
 	end
 	if prompt.Name == "ManageTankPrompt" then
