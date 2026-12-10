@@ -49,32 +49,35 @@ end)
 
 local random = Random.new()
 local function swimFish(fish, water)
-	local waterSize = water.Size
-	local waterPosition = water.Position
-	local currentPosition = fish:GetPivot().Position
-	local randomPosition = Vector3.new(
-		waterPosition.X + random:NextNumber(-waterSize.X / 2, waterSize.X / 2),
-		waterPosition.Y + random:NextNumber(-waterSize.Y / 2, waterSize.Y / 2),
-		waterPosition.Z + random:NextNumber(-waterSize.Z / 2, waterSize.Z / 2)
-	)
-	local direction = (randomPosition - currentPosition).Unit
-	local distance = (randomPosition - currentPosition).Magnitude
-	local speed = 3
-	local travelTime = distance / speed
-	local startCFrame = fish:GetPivot()
-	local endCFrame = CFrame.lookAt(randomPosition, randomPosition + direction)
-	local elapsedTime = 0
+	while fish.Parent and water.Parent do
+		local waterSize = water.Size
+		local waterPosition = water.Position
+		local currentPosition = fish:GetPivot().Position
+		local randomPosition = Vector3.new(
+			waterPosition.X + random:NextNumber(-waterSize.X / 2, waterSize.X / 2),
+			waterPosition.Y + random:NextNumber(-waterSize.Y / 2, waterSize.Y / 2),
+			waterPosition.Z + random:NextNumber(-waterSize.Z / 2, waterSize.Z / 2)
+		)
+		local direction = (randomPosition - currentPosition).Unit
+		local distance = (randomPosition - currentPosition).Magnitude
+		local speed = 3
+		local travelTime = distance / speed
+		local startCFrame = fish:GetPivot()
+		local endCFrame = CFrame.lookAt(randomPosition, randomPosition + direction)
+		local elapsedTime = 0
 
-	while elapsedTime < travelTime do
-		--waits for each frame
-		local deltaTime = RunService.Heartbeat:Wait()
-		elapsedTime += deltaTime
-		--calc movement progress
-		local alpha = math.min(elapsedTime / travelTime, 1)
-		--smoothly interpolates between start and end
-		local currentCFrame = startCFrame:Lerp(endCFrame, alpha)
-		--moves entire fish model
-		fish:PivotTo(currentCFrame)
+		while elapsedTime < travelTime and fish.Parent and water.Parent do
+			--waits for each frame
+			local deltaTime = RunService.Heartbeat:Wait()
+			elapsedTime += deltaTime
+			--calc movement progress
+			local alpha = math.min(elapsedTime / travelTime, 1)
+			--smoothly interpolates between start and end
+			local currentCFrame = startCFrame:Lerp(endCFrame, alpha)
+			--moves entire fish model
+			fish:PivotTo(currentCFrame)
+		end
+		task.wait(0.5)
 	end
 end
 
