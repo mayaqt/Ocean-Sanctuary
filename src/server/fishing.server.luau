@@ -48,34 +48,41 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 
 local random = Random.new()
+--secs for fish to turn around
+local turnTime = 0.6
 local function swimFish(fish, water)
 	while fish.Parent and water.Parent do
 		local waterSize = water.Size
 		local waterPosition = water.Position
 		local currentPosition = fish:GetPivot().Position
+		--smaller Y range keeps fish swim fairly
 		local randomPosition = Vector3.new(
-			waterPosition.X + random:NextNumber(-waterSize.X / 2, waterSize.X / 2),
-			waterPosition.Y + random:NextNumber(-waterSize.Y / 2, waterSize.Y / 2),
-			waterPosition.Z + random:NextNumber(-waterSize.Z / 2, waterSize.Z / 2)
+			waterPosition.X + random:NextNumber(-waterSize.X / 2.5, waterSize.X / 2.5),
+			waterPosition.Y + random:NextNumber(-waterSize.Y / 6, waterSize.Y / 6),
+			waterPosition.Z + random:NextNumber(-waterSize.Z / 2.5, waterSize.Z / 2.5)
 		)
-		local direction = (randomPosition - currentPosition).Unit
+		-- local direction = (randomPosition - currentPosition).Unit
 		local distance = (randomPosition - currentPosition).Magnitude
 		local speed = 3
 		local travelTime = distance / speed
-		local startCFrame = fish:GetPivot()
-		local endCFrame = CFrame.lookAt(randomPosition, randomPosition + direction)
+		local startCFrame = fish:GetPivot().Rotation
+		local tilt = fish:GetAttribute("Tilt") or 0
+		local faceFix = CFrame.Angles(0, math.rad(-90), 0) * CFrame.Angles(math.rad(tilt), 0, 0)
+		local endCFrame = (CFrame.lookAt(currentPosition, randomPosition) * faceFix).Rotation
 		local elapsedTime = 0
 
 		while elapsedTime < travelTime and fish.Parent and water.Parent do
 			--waits for each frame
-			local deltaTime = RunService.Heartbeat:Wait()
-			elapsedTime += deltaTime
+			elapsedTime += RunService.Heartbeat:Wait()
 			--calc movement progress
-			local alpha = math.min(elapsedTime / travelTime, 1)
+			local move = math.min(elapsedTime / travelTime, 1)
+			local turn = math.min(elapsedTime / turnTime, 1)
+
 			--smoothly interpolates between start and end
-			local currentCFrame = startCFrame:Lerp(endCFrame, alpha)
+			local position = currentPosition:Lerp(randomPosition, move)
+			local rotation = startCFrame:Lerp(endCFrame, turn)
 			--moves entire fish model
-			fish:PivotTo(currentCFrame)
+			fish:PivotTo(CFrame.new(position) * rotation)
 		end
 		task.wait(0.5)
 	end
@@ -231,7 +238,10 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			--weld the fish to the player's head (will move following the character)
 			local head = character:FindFirstChild("Head")
 			if head then
-				carriedFishModels[player.UserId]:PivotTo(head.CFrame * CFrame.new(0, 2.5, 0))
+				local tilt = carriedFishModels[player.UserId]:GetAttribute("Tilt") or 0
+				carriedFishModels[player.UserId]:PivotTo(
+					head.CFrame * CFrame.new(0, 2.5, 0) * CFrame.Angles(math.rad(tilt), 0, 0)
+				)
 				local weld = Instance.new("WeldConstraint")
 				weld.Part0 = head
 				weld.Part1 = primaryPart
