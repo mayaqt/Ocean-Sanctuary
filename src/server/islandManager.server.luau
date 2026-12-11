@@ -13,10 +13,28 @@ local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
 local islandIndex = 0
 local islandSpacingX = 110
 local playerIslands = {}
+local playerIslandSlots = {}
 
 --Players
 Players.PlayerAdded:Connect(function(player)
-	islandIndex += 1
+	local islandIndex = nil
+	--search for empty slot in server
+	for i = 1, 6 do
+		local slotTaken = false
+		for _, assignedSlot in ipairs(playerIslandSlots) do
+			if assignedSlot == i then
+				slotTaken = true
+				break
+			end
+		end
+	end
+
+	if not islandIndex then
+		warn("No available island slot")
+		return
+	end
+	playerIslandSlots[player.UserId] = islandIndex
+
 	local row = ((islandIndex - 1) % 2) + 1
 	local column = math.ceil(islandIndex / 2)
 	local xPosition = (column - 1) * islandSpacingX
@@ -42,7 +60,7 @@ Players.PlayerAdded:Connect(function(player)
 	--pivot only accepts CFrame
 	cloneIsland:PivotTo(islandCFrame * islandAngles)
 	playerIslands[player.UserId] = cloneIsland
-	
+
 	--searches IslandSpawn for 10sec
 	local IslandSpawn = cloneIsland:FindFirstChild("IslandSpawn", 10)
 	if not IslandSpawn then
