@@ -15,9 +15,6 @@ local FishModels = ReplicatedStorage:WaitForChild("Fish Models")
 --loads module script
 local sunlightFish = require(FishData)
 
---ServerStorage service
-local FishingRodTemplate = ServerStorage:WaitForChild("FishingRodTemplate")
-
 --arrays
 local isFishing = {}
 local pendingFish = {}
@@ -47,6 +44,7 @@ Players.PlayerRemoving:Connect(function(player)
 	pendingFish[player.UserId] = nil
 	Inventories[player.UserId] = nil
 	carriedFish[player.UserId] = nil
+	rodOffsets[player.UserId] = nil
 end)
 
 local random = Random.new()
