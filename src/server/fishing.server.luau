@@ -173,6 +173,13 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	end
 
 	local island = prompt:FindFirstAncestorWhichIsA("Model")
+	if not island then
+		return
+	end
+
+	if island:GetAttribute("OwnerUserId") ~= player.UserId then
+		return
+	end
 	local FishingAssets = island:WaitForChild("FishingAssets")
 	--fishingAssets
 	local fishingRod = FishingAssets:WaitForChild("fishingRodLv1")
@@ -213,14 +220,6 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		tween.Completed:Wait()
 		connection:Disconnect()
 		rodPosition:Destroy()
-	end
-
-	if not island then
-		return
-	end
-
-	if island:GetAttribute("OwnerUserId") ~= player.UserId then
-		return
 	end
 
 	print(`{island.Name} owns this island`)
