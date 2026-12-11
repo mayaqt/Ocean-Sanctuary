@@ -304,8 +304,20 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		isFishing[player.UserId] = false
 		prompt.ActionText = "Start Fishing"
 		FishingProgressEvent:FireClient(player, "Collected")
-		activeRods[player.UserId]:Destroy()
-		activeRods[player.UserId] = nil
+		--returning fishing rod to display stand
+		setModelVisible(frontStand, false)
+		setModelVisible(emptyFrontStand, true)
+
+		setModelVisible(displayStand, false)
+		setModelVisible(emptyDisplayStand, true)
+
+		setModelVisible(fishingRod, true)
+		moveRod(displayRodCFrame)
+
+		setModelVisible(fishingRod, false)
+
+		setModelVisible(emptyDisplayStand, false)
+		setModelVisible(displayStand, true)
 	else
 		--prevents player from fishing while carrying a fish
 		if carriedFish[player.UserId] then
