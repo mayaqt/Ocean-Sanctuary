@@ -27,6 +27,7 @@ local activeRods = {}
 local carriedFish = {}
 local carriedFishModels = {}
 local carriedFishTracks = {}
+local rodOffsets = {}
 
 Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
@@ -179,6 +180,12 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	local emptyDisplayStand = FishingAssets:WaitForChild("emptyDisplayStandLv1")
 	local frontStand = FishingAssets:WaitForChild("frontStandLv1")
 	local emptyFrontStand = FishingAssets:WaitForChild("emptyFrontStandLv1")
+	--stores rod's position to the display stand
+	rodOffsets[player.UserId] = displayStand:GetPivot():ToObjectSpace(fishingRod:GetPivot())
+	--rod moves when fishing starts
+	local frontRodCFrame = frontStand:GetPivot()*rodOffsets[player.UserId]
+	--rod returns after collecting the fish
+	local displayRodCFrame = displayStand:GetPivot()*rodOffsets[player.UserId]
 
 	local function setModelVisible(model, visible)
 		for _, object in ipairs(model:GetDescendants()) do
