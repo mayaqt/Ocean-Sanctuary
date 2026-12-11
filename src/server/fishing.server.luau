@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 --replicatedStorage service
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -171,6 +172,21 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	end
 
 	local island = prompt:FindFirstAncestorWhichIsA("Model")
+	local FishingAssets = island:WaitForChild("FishingAssets")
+	--fishingAssets
+	local fishingRod = FishingAssets:WaitForChild("fishingRodLv1")
+	local displayStand = FishingAssets:WaitForChild("displayStandLv1")
+	local emptyDisplayStand = FishingAssets:WaitForChild("emptyDisplayStandLv1")
+	local frontStand = FishingAssets:WaitForChild("frontStandLv1")
+	local emptyFrontStand = FishingAssets:WaitForChild("emptyFrontStandLv1")
+
+	local function setModelVisible(model, visible)
+		for _, object in ipairs(model:GetDescendants()) do
+			if object:IsA("BasePart") then
+				object.Transparency = visible and 0 or 1
+			end
+		end
+	end
 
 	if not island then
 		return
