@@ -47,6 +47,33 @@ Players.PlayerRemoving:Connect(function(player)
 	rodOffsets[player.UserId] = nil
 end)
 
+local function updateTotalCPS(player)
+	--find the player's island
+	local playerIsland = nil
+	for _, island in ipairs(Workspace.PlayerIslands:GetChildren()) do
+		if island:GetAttribute("OwnerUserId") == player.UserId then
+			playerIsland = island
+			break
+		end
+	end
+
+	if not playerIsland then
+		return
+	end
+
+	local totalCPS = 0
+	for _, descendant in ipairs(playerIsland:GetDescendants()) do
+		--search all the placedfish
+		if descendant.Name == "PlacedFish" then
+			--total the cps for every fish
+			for _, fish in ipairs(descendant:GetChildren()) do
+				totalCPS += fish:GetAttribute("CPS") or 0
+			end
+		end
+	end
+	player:SetAttribute("TotalCPS", totalCPS)
+end
+
 local random = Random.new()
 --secs for fish to turn around
 local turnTime = 0.6
@@ -135,6 +162,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		placedFish.Parent = placedFishFolder
 		--store each fish's cps
 		placedFish:SetAttribute("CPS", fish.cps)
+		--updates everytime player adds fish in tank
+		updateTotalCPS(player)
 		--prevents fish from falling
 		for _, part in ipairs(placedFish:GetDescendants()) do
 			if part:IsA("BasePart") then
