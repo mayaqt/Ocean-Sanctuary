@@ -88,5 +88,7 @@ Players.PlayerRemoving:Connect(function(player)
 	if playerIslands[player.UserId] then
 		playerIslands[player.UserId]:Destroy()
 		playerIslands[player.UserId] = nil
+		--so new players can occupy the slot
+		playerIslandSlots[player.UserId] = nil
 	end
 end)
