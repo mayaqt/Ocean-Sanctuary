@@ -188,6 +188,26 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 	end
 
+	local function moveRod(targetCFrame)
+		local rodPosition = Instance.new("CFrameValue")
+		rodPosition.Value = fishingRod:GetPivot()
+
+		local tween = TweenService:Create(
+			rodPosition,
+			TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+			{ Value = targetCFrame }
+		)
+
+		local connection = rodPosition:GetPropertyChangedSignal("Value"):Connect(function()
+			fishingRod:PivotTo(rodPosition.Value)
+		end)
+
+		tween:Play()
+		tween.Completed:Wait()
+		connection:Disconnect()
+		rodPosition:Destroy()
+	end
+
 	if not island then
 		return
 	end
