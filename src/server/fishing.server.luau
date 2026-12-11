@@ -183,9 +183,9 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	--stores rod's position to the display stand
 	rodOffsets[player.UserId] = displayStand:GetPivot():ToObjectSpace(fishingRod:GetPivot())
 	--rod moves when fishing starts
-	local frontRodCFrame = frontStand:GetPivot()*rodOffsets[player.UserId]
+	local frontRodCFrame = frontStand:GetPivot() * rodOffsets[player.UserId]
 	--rod returns after collecting the fish
-	local displayRodCFrame = displayStand:GetPivot()*rodOffsets[player.UserId]
+	local displayRodCFrame = displayStand:GetPivot() * rodOffsets[player.UserId]
 
 	local function setModelVisible(model, visible)
 		for _, object in ipairs(model:GetDescendants()) do
@@ -321,10 +321,19 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		isFishing[player.UserId] = true
 		prompt.Enabled = false
 		FishingProgressEvent:FireClient(player, "Start")
-		activeRods[player.UserId] = FishingRodTemplate:Clone()
-		activeRods[player.UserId].Parent = Workspace
-		--moves clone to the same position as fishingspot
-		activeRods[player.UserId]:PivotTo(FishingSpot.CFrame)
+		--display becomes empty
+		setModelVisible(displayStand, false)
+		setModelVisible(emptyDisplayStand, true)
+		--front stand displays fishing rod
+		setModelVisible(emptyFrontStand, true)
+		setModelVisible(frontStand, false)
+		--fishing rod moves to the front
+		setModelVisible(fishingRod, true)
+		moveRod(frontRodCFrame)
+
+		setModelVisible(fishingRod, false)
+		setModelVisible(emptyFrontStand, false)
+		setModelVisible(frontStand, true)
 		--waits for 10 secs
 		task.wait(10)
 		FishingProgressEvent:FireClient(player, "Ready")
