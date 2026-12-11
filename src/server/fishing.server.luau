@@ -133,6 +133,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		--creates a copy of fish inside the tank
 		local placedFish = fishModel:Clone()
 		placedFish.Parent = placedFishFolder
+		--store each fish's cps
+		placedFish:SetAttribute("CPS", fish.cps)
 		--prevents fish from falling
 		for _, part in ipairs(placedFish:GetDescendants()) do
 			if part:IsA("BasePart") then
