@@ -21,11 +21,15 @@ Players.PlayerAdded:Connect(function(player)
 	--search for empty slot in server
 	for i = 1, 6 do
 		local slotTaken = false
-		for _, assignedSlot in ipairs(playerIslandSlots) do
+		for _, assignedSlot in pairs(playerIslandSlots) do
 			if assignedSlot == i then
 				slotTaken = true
 				break
 			end
+		end
+		if not slotTaken then
+			islandIndex = i
+			break
 		end
 	end
 
