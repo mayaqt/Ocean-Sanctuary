@@ -188,7 +188,9 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	local frontStand = FishingAssets:WaitForChild("frontStandLv1")
 	local emptyFrontStand = FishingAssets:WaitForChild("emptyFrontStandLv1")
 	--stores rod's position to the display stand
-	rodOffsets[player.UserId] = displayStand:GetPivot():ToObjectSpace(fishingRod:GetPivot())
+	if not rodOffsets[player.UserId] then
+		rodOffsets[player.UserId] = displayStand:GetPivot():ToObjectSpace(fishingRod:GetPivot())
+	end
 	--rod moves when fishing starts
 	local frontRodCFrame = frontStand:GetPivot() * rodOffsets[player.UserId]
 	--rod returns after collecting the fish
