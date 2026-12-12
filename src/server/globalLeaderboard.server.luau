@@ -1,12 +1,13 @@
 --services
 --access roblox's data storage system
 local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
 
 --DataStoreService
 --keeps CPS values in a sortable format in store
 local GlobalCPS = DataStoreService:GetOrderedDataStore("GlobalCPS")
 
-local function savedPlayerCPS(player)
+local function savePlayerCPS(player)
 	local totalCPS = player:GetAttribute("TotalCPS")
 	--prevent saving uninitialized cps value
 	if totalCPS == nil then
@@ -22,3 +23,10 @@ local function savedPlayerCPS(player)
 		warn(`Failed to save CPS for {player.Name}: {errorMessage}`)
 	end
 end
+
+--calls function everytime player's cps changes
+Players.PlayerAdded:Connect(function()
+	player:GetAttributeChangedSignal("TotalCPS"):Connect(function()
+		savePlayerCPS(player)
+	end)
+end)
