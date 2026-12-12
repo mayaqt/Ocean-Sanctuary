@@ -90,3 +90,19 @@ cpsValuesFrame.Position = UDim2.new(0, 0, 0, 0)
 cpsValuesFrame.BackgroundTransparency = 1
 cpsValuesFrame.ZIndex = 2
 cpsValuesFrame.Parent = leaderboardGui
+
+--create player name labels
+for i = 1, 10 do
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.Name = `PlayerName {i}`
+	nameLabel.Size = UDim2.new(0.45, 0, 0.45, 0)
+	nameLabel.Position = UDim2.new(0.20, 0, 0.29 + (i - 1) * 0.065, 0)
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Text = `Player {i}`
+	nameLabel.TextColor3 = Color3.fromRGB(64, 51, 49)
+	nameLabel.TextScaled = true
+	nameLabel.Font = Enum.Font.Gotham
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.ZIndex = 3
+	nameLabel.Parent = playerNamesFrame
+end
