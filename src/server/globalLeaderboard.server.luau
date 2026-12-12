@@ -125,6 +125,20 @@ for i = 1, 10 do
 	cpsValueLabels[i] = cpsLabel
 end
 
+local function formatCPS(value)
+	if value >= 1e12 then
+		return string.format("%.2fT", value / 1e12)
+	elseif value >= 1e9 then
+		return string.format("%.2fB", value / 1e9)
+	elseif value >= 1e6 then
+		return string.format("%.2fM", value / 1e6)
+	elseif value >= 1e3 then
+		return string.format("%.2fK", value / 1e3)
+	else
+		return tostring(value)
+	end
+end
+
 local function updateLeaderboard()
 	local leaderboardData = getTopPlayers()
 
@@ -133,7 +147,7 @@ local function updateLeaderboard()
 
 		if playerData then
 			playerNameLabels[i].Text = playerData.name
-			cpsValueLabels[i].Text = tostring(playerData.cps)
+			cpsValueLabels[i].Text = formatCPS(playerData.cps)
 		else
 			playerNameLabels[i].Text = "-"
 			cpsValueLabels[i].Text = "-"
