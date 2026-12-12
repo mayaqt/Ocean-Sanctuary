@@ -70,3 +70,23 @@ local function getTopPlayers()
 	end
 	return leaderboardData
 end
+
+--find leaderboard Gui
+local leaderboardBackboard = workspace:FindFirstChild("Leaderboard_Backboard", true)
+local leaderboardGui = leaderboardBackboard:WaitForchild("LeaderboardGui")
+--player names container
+local playerNamesFrame = Instance.new("Frame")
+playerNamesFrame.Name = "PlayerNames"
+playerNamesFrame.Size = UDim2.new(1, 0, 1, 0)
+playerNamesFrame.Position = UDim2.new(0, 0, 0, 0)
+playerNamesFrame.BackgroundTransparency = 1
+playerNamesFrame.ZIndex = 2
+playerNamesFrame.Parent = leaderboardGui
+--cps values container
+local cpsValuesFrame = Instance.new("Frame")
+cpsValuesFrame.Name = "CPSValues"
+cpsValuesFrame.Size = UDim2.new(1, 0, 1, 0)
+cpsValuesFrame.Position = UDim2.new(0, 0, 0, 0)
+cpsValuesFrame.BackgroundTransparency = 1
+cpsValuesFrame.ZIndex = 2
+cpsValuesFrame.Parent = leaderboardGui
