@@ -25,8 +25,48 @@ local function savePlayerCPS(player)
 end
 
 --calls function everytime player's cps changes
-Players.PlayerAdded:Connect(function()
+Players.PlayerAdded:Connect(function(player)
 	player:GetAttributeChangedSignal("TotalCPS"):Connect(function()
 		savePlayerCPS(player)
 	end)
 end)
+--saves cps when player leaves server
+Players.PlayerRemoving:Connect(function(player)
+	savePlayerCPS(player)
+end)
+
+--retrieve global top10
+local function getTopPlayers()
+	local success, pages = pcall(function()
+		--retrieve 10 highes cps descending order
+		return GlobalCPS:GetSortedAsync(false, 10)
+	end)
+
+	if not success then
+		warn(`Failed to retrieve global leaderboard`)
+		return {}
+	end
+	--get current top 10 results
+	local topPlayers = pages:GetCurrentPage()
+	local leaderboardData = {}
+
+	for rank, data in ipairs(topPlayers) do
+		local userId = tonumber(data.key)
+		local playerName = "Unknown Player"
+		local nameSuccess, name = pcall(function()
+			--convert userId to roblox username
+			return Players:GetNameFromUserIdAsync(userId)
+		end)
+
+		if nameSuccess then
+			playerName = name
+		end
+
+		table.insert(leaderboardData, {
+			rank = rank,
+			name = playerName,
+			cps = data.value,
+		})
+	end
+	return leaderboardData
+end
