@@ -91,6 +91,9 @@ cpsValuesFrame.BackgroundTransparency = 1
 cpsValuesFrame.ZIndex = 2
 cpsValuesFrame.Parent = leaderboardGui
 
+local playerNameLabels = {}
+local cpsValueLabels = {}
+
 --create player name labels
 for i = 1, 10 do
 	local nameLabel = Instance.new("TextLabel")
@@ -105,6 +108,7 @@ for i = 1, 10 do
 	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
 	nameLabel.ZIndex = 3
 	nameLabel.Parent = playerNamesFrame
+	playerNameLabels[i] = nameLabel
 	--create cps labels
 	local cpsLabel = Instance.new("TextLabel")
 	cpsLabel.Name = `CPSValue{i}`
@@ -118,4 +122,28 @@ for i = 1, 10 do
 	cpsLabel.TextXAlignment = Enum.TextXAlignment.Center
 	cpsLabel.ZIndex = 3
 	cpsLabel.Parent = cpsValuesFrame
+	cpsValueLabels[i] = cpsLabel
+end
+
+local function updateLeaderboard()
+	local leaderboardData = getTopPlayers()
+
+	for i = 1, 10 do
+		local playerData = leaderboardData[i]
+
+		if playerData then
+			playerNameLabels[i].Text = playerData.name
+			cpsValueLabels[i].Text = tostring(playerData.cps)
+		else
+			playerNameLabels[i].Text = "-"
+			cpsValueLabels[i].Text = "-"
+		end
+	end
+end
+
+--auto refresh every 60secs
+updateLeaderboard()
+while true do
+	task.wait(60)
+	updateLeaderboard()
 end
