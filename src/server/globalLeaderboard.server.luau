@@ -105,4 +105,17 @@ for i = 1, 10 do
 	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
 	nameLabel.ZIndex = 3
 	nameLabel.Parent = playerNamesFrame
+	--create cps labels
+	local cpsLabel = Instance.new("TextLabel")
+	cpsLabel.Name = `CPSValue{i}`
+	cpsLabel.Size = UDim2.new(0.20, 0, 0.045, 0)
+	cpsLabel.Position = UDim2.new(0.72, 0, 0.29 + (i - 1) * 0.065, 0)
+	cpsLabel.BackgroundTransparency = 1
+	cpsLabel.Text = `0`
+	cpsLabel.TextColor3 = Color3.fromRGB(64, 51, 49)
+	cpsLabel.TextScaled = true
+	cpsLabel.Font = Enum.Font.Gotham
+	cpsLabel.TextXAlignment = Enum.TextXAlignment.Center
+	cpsLabel.ZIndex = 3
+	cpsLabel.Parent = cpsValuesFrame
 end
