@@ -73,7 +73,7 @@ end
 
 --find leaderboard Gui
 local leaderboardBackboard = workspace:FindFirstChild("Leaderboard_Backboard", true)
-local leaderboardGui = leaderboardBackboard:WaitForchild("LeaderboardGui")
+local leaderboardGui = leaderboardBackboard:WaitForChild("LeaderboardGui")
 --player names container
 local playerNamesFrame = Instance.new("Frame")
 playerNamesFrame.Name = "PlayerNames"
@@ -94,8 +94,8 @@ cpsValuesFrame.Parent = leaderboardGui
 --create player name labels
 for i = 1, 10 do
 	local nameLabel = Instance.new("TextLabel")
-	nameLabel.Name = `PlayerName {i}`
-	nameLabel.Size = UDim2.new(0.45, 0, 0.45, 0)
+	nameLabel.Name = `PlayerName{i}`
+	nameLabel.Size = UDim2.new(0.045, 0, 0.045, 0)
 	nameLabel.Position = UDim2.new(0.20, 0, 0.29 + (i - 1) * 0.065, 0)
 	nameLabel.BackgroundTransparency = 1
 	nameLabel.Text = `Player {i}`
