@@ -71,6 +71,8 @@ function PlayerData.SavePlayer(player)
     if not data then 
         return false
     end
+    print("Saving PlayerData for", player.Name)
+    print(debug.traceback())
     --saves data & handle errors
     local success, errorMessage = pcall(function()
         PlayerDataStore:SetAsync(tostring(player.UserId), data)
@@ -93,8 +95,10 @@ function PlayerData.ReleasePlayer(player)
     data.OfflineInfo.LastLogout = os.time()
     data.OfflineInfo.LastKnownIslandCPS = player:GetAttribute("TotalCPS") or 0
 
-    PlayerData.SavePlayer(player)
-    sessionData[player.UserId] = nil
+    local saved = PlayerData.SavePlayer(player)
+    if saved then
+        sessionData[player.UserId] = nil
+    end
 end
 
 return PlayerData

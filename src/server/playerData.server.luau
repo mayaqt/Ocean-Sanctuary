@@ -23,6 +23,7 @@ task.spawn(function()
     while true do 
         task.wait(120)
         for _, player in ipairs(Players:GetPlayers()) do
+            print("PlayerRemoving triggered for", player.Name)
             PlayerData.SavePlayer(player)
         end
     end
@@ -30,6 +31,7 @@ end)
 --save progress when server closes
 game:BindToClose(function()
     for _, player in ipairs(Players:GetPlayers()) do
+        print("Saving during shutdown:", player.Name)
         PlayerData.ReleasePlayer(player)
     end
 end)
