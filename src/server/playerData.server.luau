@@ -4,7 +4,7 @@ local Players = game:GetService("Players")
 --connect to module script
 local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
 
-Players.PlayerAdded:Connect(function(player)
+local function loadPlayer(player)
     --call loading function
     local success, errorMessage = PlayerData.LoadPlayer(player)
 
@@ -13,7 +13,13 @@ Players.PlayerAdded:Connect(function(player)
         --prevent player with unsaved default data
         player:Kick(`Your data could not be loaded. Please rejoin.`) 
     end
-end)
+end
+
+Players.PlayerAdded:Connect(loadPlayer)
+
+for _, player in ipairs(Players:GetPlayers()) do 
+    task.spawn(loadPlayer, player)
+end
 --saves data when players leave
 Players.PlayerRemoving:Connect(function(player)
     PlayerData.ReleasePlayer(player)
@@ -23,7 +29,7 @@ task.spawn(function()
     while true do 
         task.wait(120)
         for _, player in ipairs(Players:GetPlayers()) do
-            print("PlayerRemoving triggered for", player.Name)
+            print("Autosaving data for", player.Name)
             PlayerData.SavePlayer(player)
         end
     end

@@ -6,6 +6,7 @@ local PlayerDataStore = DataStoreService:GetDataStore("OceanSanctuary_PlayerData
 
 --stores data during server session
 local sessionData = {}
+local savingData = {}
 local PlayerData = {}
 
 local function createDefaultData()
@@ -42,16 +43,26 @@ function PlayerData.LoadPlayer(player)
             data[key] = value
         end
         --make sure important sections exist
-        data.Fish = data.Fish or {}
-        data.Tanks = data.Tanks or {}
-        data.FishIndex = data.FishIndex or {}
-        data.IslandEarnings  = data.IslandEarnings or {
-            UncollectedCoins = 0
-        }
-        data.OfflineInfo = data.OfflineInfo or {
-            LastLogout = 0,
-            LastKnownIslandCPS = 0
-        }
+        if type(data.Fish) ~= "table" then
+            data.Fish = {}
+        end
+        if type(data.Tanks) ~= "table" then
+            data.Tanks = {}
+        end
+        if type(data.FishIndex) ~= "table" then
+            data.FishIndex = {}
+        end
+        if type(data.IslandEarnings) ~= "table" then
+            data.IslandEarnings = {
+                UncollectedCoins = 0
+            }
+        end
+        if type(data.OfflineInfo) ~= "table" then
+            data.OfflineInfo = {
+                LastLogout = 0,
+                LastKnownIslandCPS = 0
+            }
+        end
         --store data in sessionData
         sessionData[player.UserId] = data
     else
@@ -72,7 +83,6 @@ function PlayerData.SavePlayer(player)
         return false
     end
     print("Saving PlayerData for", player.Name)
-    print(debug.traceback())
     --saves data & handle errors
     local success, errorMessage = pcall(function()
         PlayerDataStore:SetAsync(tostring(player.UserId), data)
