@@ -1,10 +1,11 @@
 --services
 local Players = game:GetService("Players")
 
---player data module
+--connect to module script
 local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
 
 Players.PlayerAdded:Connect(function(player)
+    --call loading function
     local success, errorMessage = PlayerData.LoadPlayer(player)
 
     if not success then 
@@ -21,12 +22,12 @@ end)
 task.spawn(function()
     while true do 
         task.wait(120)
-        for _, player in ipairs(Player:GetPlayers()) do
+        for _, player in ipairs(Players:GetPlayers()) do
             PlayerData.SavePlayer(player)
         end
     end
 end)
-
+--save progress when server closes
 game:BindToClose(function()
     for _, player in ipairs(Players:GetPlayers()) do
         PlayerData.ReleasePlayer(player)
