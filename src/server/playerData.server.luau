@@ -1,0 +1,34 @@
+--services
+local Players = game:GetService("Players")
+
+--player data module
+local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
+
+Players.PlayerAdded:Connect(function(player)
+    local success, errorMessage = PlayerData.LoadPlayer(player)
+
+    if not success then 
+        warn(`Failed to load data for {player.Name}: {errorMessage}`)
+        --prevent player with unsaved default data
+        player:Kick(`Your data could not be loaded. Please rejoin.`) 
+    end
+end)
+--saves data when players leave
+Players.PlayerRemoving:Connect(function(player)
+    PlayerData.ReleasePlayer(player)
+end)
+--auto save data every 120secs
+task.spawn(function()
+    while true do 
+        task.wait(120)
+        for _, player in ipairs(Player:GetPlayers()) do
+            PlayerData.SavePlayer(player)
+        end
+    end
+end)
+
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do
+        PlayerData.ReleasePlayer(player)
+    end
+end)

@@ -1,7 +1,7 @@
 --services
 local DataStoreService = game:GetService("DataStoreService")
 
---data store
+--create data store
 local PlayerDataStore = DataStoreService:GetDataStore("OceanSanctuary_PlayerData_v1")
 
 --stores data during server session
@@ -26,10 +26,11 @@ end
 
 --loads player data 
 function PlayerData.LoadPlayer(player)
+    --retrieve saved data & handle errors
     local success, savedData = pcall(function()
         return PlayerDataStore:GetAsync(tostring(player.UserId))
     end)
-
+    --go back to pcall if error
     if not success then 
         return false, savedData
     end
@@ -40,7 +41,7 @@ function PlayerData.LoadPlayer(player)
         for key, value in pairs(savedData) do 
             data[key] = value
         end
-        --make sure required sections exist
+        --make sure important sections exist
         data.Fish = data.Fish or {}
         data.Tanks = data.Tanks or {}
         data.FishIndex = data.FishIndex or {}
@@ -51,11 +52,13 @@ function PlayerData.LoadPlayer(player)
             LastLogout = 0,
             LastKnownIslandCPS = 0
         }
+        --store data in sessionData
         sessionData[player.UserId] = data
     else
-        --new player
+        --for new player
         sessionData[player.UserId] = createDefaultData()
     end
+    --successful loading
     return true
 end
 
@@ -68,11 +71,11 @@ function PlayerData.SavePlayer(player)
     if not data then 
         return false
     end
-
+    --saves data & handle errors
     local success, errorMessage = pcall(function()
         PlayerDataStore:SetAsync(tostring(player.UserId), data)
     end)
-    
+    --if fail go back to pcall
     if not success then 
         warn(`Failed to save data for {player.Name}: {errorMessage}`)
         return false
@@ -81,11 +84,12 @@ function PlayerData.SavePlayer(player)
 end
 --saves data when player leaves
 function PlayerData.ReleasePlayer(player)
+    --update offline info before remove temp data
     local data = sessionData[player.UserId]
     if not data then 
         return
     end
-
+    --unix timestamp
     data.OfflineInfo.LastLogout = os.time()
     data.OfflineInfo.LastKnownIslandCPS = player:GetAttribute("TotalCPS") or 0
 
