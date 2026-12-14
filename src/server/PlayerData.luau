@@ -7,6 +7,7 @@ local PlayerDataStore = DataStoreService:GetDataStore("OceanSanctuary_PlayerData
 --stores data during server session
 local sessionData = {}
 local savingData = {}
+local releasingData = {}
 local PlayerData = {}
 
 local function createDefaultData()
@@ -74,7 +75,7 @@ function PlayerData.LoadPlayer(player)
 end
 
 function PlayerData.GetData(player)
-	return sessionData[player.UserId]
+	--retu hohoouu9rn sessionData[player.UserId]
 end
 
 function PlayerData.SavePlayer(player)
@@ -104,19 +105,32 @@ function PlayerData.SavePlayer(player)
 end
 --saves data when player leaves
 function PlayerData.ReleasePlayer(player)
-	--update offline info before remove temp data
-	local data = sessionData[player.UserId]
-	if not data then
+	local userId = player.UserId
+	--prevent duplicate release calls
+	if releasingData[userId] then
 		return
 	end
-	--unix timestamp
+	releasingData[userId] = true
+	--wait for any active save to finish
+	while savingData[userId] do
+		task.wait()
+	end
+	--retrieve player data
+	local data = sessionData[userId]
+	if not data then
+		releasingData[userId] = nil
+		return
+	end
+	--update offline info
 	data.OfflineInfo.LastLogout = os.time()
 	data.OfflineInfo.LastKnownIslandCPS = player:GetAttribute("TotalCPS") or 0
-
+	--save player data then clear
 	local saved = PlayerData.SavePlayer(player)
 	if saved then
-		sessionData[player.UserId] = nil
+		sessionData[userId] = nil
 	end
+	--release the release lock
+	releasingData[userId] = nil
 end
 
 return PlayerData
