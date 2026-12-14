@@ -1,6 +1,7 @@
 --services
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
@@ -14,6 +15,7 @@ local FishingProgressEvent = ReplicatedStorage:WaitForChild("FishingProgressEven
 local FishModels = ReplicatedStorage:WaitForChild("Fish Models")
 --loads module script
 local sunlightFish = require(FishData)
+local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
 
 --arrays
 local isFishing = {}
@@ -30,6 +32,15 @@ Players.PlayerAdded:Connect(function(player)
 	--create inventory for each players when they join server
 	Inventories[player.UserId] = {}
 end)
+
+local function getPlayerData(player)
+	local data = PlayerData.GetData(player)
+	while not data do
+		task.wait()
+		data = PlayerData.GetData(player)
+	end
+	return data
+end
 
 --when player leaves the game
 Players.PlayerRemoving:Connect(function(player)
@@ -262,15 +273,23 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	if pendingFish[player.UserId] then
 		--stores caught fish in var
 		local fish = pendingFish[player.UserId]
-		--checks number of fish in inventory and update quantity
-		if Inventories[player.UserId][fish.id] then
-			Inventories[player.UserId][fish.id] += 1
-		else
-			Inventories[player.UserId][fish.id] = 1
-		end
-		print(`{fish.name}: {Inventories[player.UserId][fish.id]}`)
 
-		carriedFish[player.UserId] = fish
+		local fishRecord = {
+			uniqueId = HttpService:GenerateGUID(false),
+			speciesId = fish.id,
+			level = 1,
+			exp = 0,
+			tankId = nil,
+		}
+		table.insert(data.Fish, fishRecord)
+		carriedFish[player.UserId] = {
+			id = fish.id,
+			name = fish.name,
+			rarity = fish.rarity,
+			cps = fish.cps,
+			uniqueId = fishRecord.uniqueId,
+		}
+
 		local character = player.Character
 		local humanoid = character:FindFirstChild("Humanoid")
 		local animator = humanoid:FindFirstChild("Animator")
