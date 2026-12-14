@@ -2,7 +2,7 @@
 local DataStoreService = game:GetService("DataStoreService")
 
 --create data store
-local PlayerDataStore = DataStoreService:GetDataStore("OceanSanctuary_PlayerData_v1")
+local PlayerDataStore = DataStoreService:GetDataStore("OceanSanctuary_Test_v1")
 
 --stores data during server session
 local sessionData = {}
