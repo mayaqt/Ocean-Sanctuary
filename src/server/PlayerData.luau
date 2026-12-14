@@ -75,7 +75,7 @@ function PlayerData.LoadPlayer(player)
 end
 
 function PlayerData.GetData(player)
-	--retu hohoouu9rn sessionData[player.UserId]
+	return sessionData[player.UserId]
 end
 
 function PlayerData.SavePlayer(player)
