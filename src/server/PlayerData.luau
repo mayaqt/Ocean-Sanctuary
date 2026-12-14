@@ -95,6 +95,7 @@ function PlayerData.SavePlayer(player)
 	local success, errorMessage = pcall(function()
 		PlayerDataStore:SetAsync(tostring(userId), data)
 	end)
+	savingData[userId] = nil
 	--if error happens
 	if not success then
 		warn(`Failed to save daata for {player.Name}: {errorMessage}`)
