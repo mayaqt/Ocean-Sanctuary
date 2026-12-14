@@ -273,6 +273,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	if pendingFish[player.UserId] then
 		--stores caught fish in var
 		local fish = pendingFish[player.UserId]
+		local data = getPlayerData(player)
 
 		local fishRecord = {
 			uniqueId = HttpService:GenerateGUID(false),
