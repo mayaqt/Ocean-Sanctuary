@@ -205,8 +205,6 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		--store each fish's cps
 		placedFish:SetAttribute("CPS", fish.cps)
 		placedFish:SetAttribute("UniqueId", fish.uniqueId)
-		--update tank id after successful placement
-		fishRecord.tankId = tankId
 		--updates everytime player adds fish in tank
 		updateTotalCPS(player)
 		--prevents fish from falling
@@ -218,6 +216,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 		--positions the fish in the middle of the water
 		placedFish:PivotTo(water.CFrame * CFrame.Angles(math.rad(90), 0, 0))
+		--update tank id after successful placement
+		fishRecord.tankId = tankId
 		--lets fish swim independently w/out stopping
 		task.spawn(swimFish, placedFish, water)
 		--update the tank's fish count
