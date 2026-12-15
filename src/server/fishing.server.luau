@@ -133,17 +133,21 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	end
 	if prompt.Name == "ManageTankPrompt" then
 		local fishTank = prompt:FindFirstAncestorWhichIsA("Model")
-		local island = fishTank.Parent
-		local tankId = fishTank:GetAttribute("TankId")
+		if not fishTank then 
+			return
+		end
 
+		local island = fishTank.Parent
+		if not island then
+			return
+		end
+
+		local tankId = fishTank:GetAttribute("TankId")
 		if not tankId then 
 			tankId = fishTank.Name
 			fishTank:SetAttribute("TankId", tankId)
 		end
 
-		if not island then
-			return
-		end
 		if island:GetAttribute("OwnerUserId") ~= player.UserId then
 			return
 		end
@@ -164,12 +168,24 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		
 		local data = getPlayerData(player)
 		local fishRecord
+
 		for _, record in ipairs(data.Fish) do 
 			if record.uniqueId == fish.uniqueId then
 				fishRecord = record
+				break
 			end
 		end
-		fishRecord.tankId = tankId
+
+		if not fishRecord then 
+			warn(`Fish record not found!`)
+			return 
+		end
+
+		if fishRecord.tankId ~= nil then
+			warn(`This fish is already placed in a tank!`)
+			return
+		end
+
 		--finds original fish model
 		local fishModel = FishModels:FindFirstChild(fish.id)
 		if not fishModel then
@@ -188,7 +204,9 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		placedFish.Parent = placedFishFolder
 		--store each fish's cps
 		placedFish:SetAttribute("CPS", fish.cps)
-		placedFish:SetAtrribute("UniqueId", fish.uniqueId)
+		placedFish:SetAttribute("UniqueId", fish.uniqueId)
+		--update tank id after successful placement
+		fishRecord.tankId = tankId
 		--updates everytime player adds fish in tank
 		updateTotalCPS(player)
 		--prevents fish from falling
