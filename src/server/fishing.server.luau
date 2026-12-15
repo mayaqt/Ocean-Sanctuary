@@ -134,6 +134,12 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	if prompt.Name == "ManageTankPrompt" then
 		local fishTank = prompt:FindFirstAncestorWhichIsA("Model")
 		local island = fishTank.Parent
+		local tankId = fishTank:GetAttribute("TankId")
+
+		if not tankId then 
+			tankId = fishTank.Name
+			fishTank:SetAttribute("TankId", tankId)
+		end
 
 		if not island then
 			return
@@ -155,6 +161,15 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 		--gets the fish the player is carrying
 		local fish = carriedFish[player.UserId]
+		
+		local data = getPlayerData(player)
+		local fishRecord
+		for _, record in ipairs(data.Fish) do 
+			if record.uniqueId == fish.uniqueId then
+				fishRecord = record
+			end
+		end
+		fishRecord.tankId = tankId
 		--finds original fish model
 		local fishModel = FishModels:FindFirstChild(fish.id)
 		if not fishModel then
@@ -173,6 +188,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		placedFish.Parent = placedFishFolder
 		--store each fish's cps
 		placedFish:SetAttribute("CPS", fish.cps)
+		placedFish:SetAtrribute("UniqueId", fish.uniqueId)
 		--updates everytime player adds fish in tank
 		updateTotalCPS(player)
 		--prevents fish from falling
@@ -189,12 +205,6 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		--update the tank's fish count
 		fishTank:SetAttribute("FishCount", fishCount + 1)
 
-		--removes one fish from inventory
-		Inventories[player.UserId][fish.id] -= 1
-
-		if Inventories[player.UserId][fish.id] <= 0 then
-			Inventories[player.UserId][fish.id] = nil
-		end
 		--removes the fish from the player's head
 		if carriedFishModels[player.UserId] then
 			carriedFishModels[player.UserId]:Destroy()
