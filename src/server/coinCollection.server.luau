@@ -9,22 +9,25 @@ local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
 --debounce
 local collecting = {}
 
-local function animateCollector(coinCollector)
+local function animateCollector(coinCollector, pressed)
 	local originalCFrame = coinCollector.CFrame
+	if not originalCFrame then
+		originalCFrame = coinCollector.CFrame
+		coinCollector:SetAttribute("OriginalCFrame", originalCFrame)
+	end
 	local pressedCFrame = originalCFrame + Vector3.new(0, -0.5, 0)
-	local pressTween = TweenService:Create(
+	local targetCFrame
+	if pressed then
+		targetCFrame = pressedCFrame
+	else
+		targetCFrame = originalCFrame
+	end
+	local tween = TweenService:Create(
 		coinCollector,
-		TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-		{ CFrame = pressedCFrame }
+		TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ CFrame = targetCFrame }
 	)
-	local releaseTween = TweenService:Create(
-		coinCollector,
-		TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-		{ CFrame = originalCFrame }
-	)
-	pressTween:Play()
-	pressTween.Completed:Wait()
-	releaseTween:Play()
+	tween:Play()
 end
 
 local function collectCoins(player, island, coinCollector)
