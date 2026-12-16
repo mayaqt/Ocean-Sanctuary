@@ -301,6 +301,21 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	if pendingFish[player.UserId] then
 		--stores caught fish in var
 		local fish = pendingFish[player.UserId]
+		--check character before collecting fish
+		local character = player.Character
+		if not character then
+			return
+		end
+
+		local humanoid = character:FindFirstChild("Humanoid")
+		if not humanoid then
+			return
+		end
+
+		local animator = humanoid:FindFirstChild("Animator")
+		if not animator then
+			return
+		end
 		local data = getPlayerData(player)
 		--mark fish as discovered
 		data.FishIndex[fish.id] = true
@@ -321,20 +336,6 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 			uniqueId = fishRecord.uniqueId,
 		}
 
-		local character = player.Character
-		if not character then
-			return
-		end
-
-		local humanoid = character:FindFirstChild("Humanoid")
-		if not humanoid then
-			return
-		end
-
-		local animator = humanoid:FindFirstChild("Animator")
-		if not animator then
-			return
-		end
 		--create animation instance with the animation id
 		local fishCarryAnimation = Instance.new("Animation")
 		fishCarryAnimation.AnimationId = "rbxassetid://116174091171903"
