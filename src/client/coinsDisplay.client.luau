@@ -8,10 +8,15 @@ local mainHUD = playerGui:WaitForChild("MainHUD")
 
 --find coins text label
 local coinsLabel
+local cpsLabel
+
 for _, object in ipairs(mainHUD:GetDescendants()) do
-	if object:IsA("TextLabel") and object.Text == "12, 450" then
-		coinsLabel = object
-		break
+	if object:IsA("TextLabel") then
+		if object.Text == "12, 450" then
+			coinsLabel = object
+        elseif object.Text == "+100/s" then
+            cpsLabel = object
+		end
 	end
 end
 
@@ -37,10 +42,19 @@ end
 --update coins display
 local function updateCoins()
 	local coins = player:GetAttribute("Coins")
-	if coins ~= nil then
+	if coins ~= nil and coinsLabel then
 		coinsLabel.Text = formatNumber(coins)
 	end
 end
+--update cps display
+local function updateCPS()
+    local cps = player:GetAttribute("TotalCPS") or 0
+    if cpsLabel then
+        cpsLabel.Text = `+{formatNumber(cps)}/s`
+    end
+end
 
 updateCoins()
+updateCPS()
 player:GetAttributeChangedSignal("Coins"):Connect(updateCoins)
+player:GetAttributeChangedSignal("TotalCPS"):Connect(updateCPS)
