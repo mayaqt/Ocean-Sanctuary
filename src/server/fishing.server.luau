@@ -133,7 +133,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	end
 	if prompt.Name == "ManageTankPrompt" then
 		local fishTank = prompt:FindFirstAncestorWhichIsA("Model")
-		if not fishTank then 
+		if not fishTank then
 			return
 		end
 
@@ -143,7 +143,7 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 
 		local tankId = fishTank:GetAttribute("TankId")
-		if not tankId then 
+		if not tankId then
 			tankId = fishTank.Name
 			fishTank:SetAttribute("TankId", tankId)
 		end
@@ -165,20 +165,20 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		end
 		--gets the fish the player is carrying
 		local fish = carriedFish[player.UserId]
-		
+
 		local data = getPlayerData(player)
 		local fishRecord
 
-		for _, record in ipairs(data.Fish) do 
+		for _, record in ipairs(data.Fish) do
 			if record.uniqueId == fish.uniqueId then
 				fishRecord = record
 				break
 			end
 		end
 
-		if not fishRecord then 
+		if not fishRecord then
 			warn(`Fish record not found!`)
-			return 
+			return
 		end
 
 		if fishRecord.tankId ~= nil then
@@ -302,6 +302,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		--stores caught fish in var
 		local fish = pendingFish[player.UserId]
 		local data = getPlayerData(player)
+		--mark fish as discovered
+		data.FishIndex[fish.id] = true
 
 		local fishRecord = {
 			uniqueId = HttpService:GenerateGUID(false),
@@ -321,16 +323,16 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 
 		local character = player.Character
 		if not character then
-			return 
+			return
 		end
 
 		local humanoid = character:FindFirstChild("Humanoid")
-		if not humanoid then 
+		if not humanoid then
 			return
 		end
 
 		local animator = humanoid:FindFirstChild("Animator")
-		if not animator then 
+		if not animator then
 			return
 		end
 		--create animation instance with the animation id
