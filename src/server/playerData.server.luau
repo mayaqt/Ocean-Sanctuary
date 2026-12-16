@@ -13,6 +13,8 @@ local function loadPlayer(player)
 		--prevent player with unsaved default data
 		player:Kick(`Your data could not be loaded. Please rejoin.`)
 	else
+		local data = PlayerData.GetData(player)
+		player:SetAttribute("Coins", data.Coins)
 		print(`Success loadPlayer for {player.Name}`)
 	end
 end
