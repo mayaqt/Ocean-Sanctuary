@@ -1,0 +1,53 @@
+--service
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGUI")
+local mainHUD = playerGui:WaitForChild("MainHUD")
+
+local containerNames = {
+	"CoinsContainer",
+	"LevelContainer",
+	"MyTanksContainer",
+	"InventoryContainer",
+	"ShopContainer",
+	"FishIndexContainer",
+}
+
+local function updateHUDScale()
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return
+	end
+
+	local viewportSize = camera.ViewportSize
+	--1280 x 720 as ref resolution
+	local widthScale = viewportSize.X / 1280
+	local heightScale = viewportSize.Y / 720
+
+	-- local scale = math.min(widthScale, heightScale)
+	-- scale = math.clamp(scale, 0.65, 1)
+	local scale = 1
+
+	for _, containerName in ipairs(containerNames) do
+		local container = mainHUD:FindFirstChild(containerName, true)
+		if container then
+			local uiScale = container:FindFirstChildOfClass("UIScale")
+			if uiScale then
+				uiScale.Scale = scale
+			else
+				warn(`Missing UIScale in {containerName}`)
+			end
+		else
+			warn(`Missing container: {containerName}`)
+		end
+	end
+end
+
+local camera = workspace.CurrentCamera
+
+updateHUDScale()
+
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateHUDScale)
+end
