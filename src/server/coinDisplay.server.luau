@@ -18,30 +18,22 @@ local function setupCoinDisplay(player)
 		warn(`CoinCollector not found for {player.Name}`)
 		return
 	end
-	--find both surface gui
-	local displayBase = coinCollector:WaitForChild("DisplayBase", 10)
-	if not displayBase then
-		warn(`DisplayBase not found for {player.Name}`)
+	--find the coin display
+	local coinDisplay = coinCollector:WaitForChild("CoinDisplay", 10)
+	if not coinDisplay then
+		warn(`CoinDisplay not found for {player.Name}`)
 		return
 	end
-
-	local labels = {}
-	for _, descendant in ipairs(displayBase:GetDescendants()) do
-		if descendant:IsA("TextLabel") and descendant.Name == "AmountLabel3D" then
-			table.insert(labels, descendant)
-		end
-	end
-
-	if #labels == 0 then
+	--find amount label
+	local amountLabel = coinDisplay:WaitForChild("AmountLabel3D", 10)
+	if not amountLabel then
 		warn(`No AmountLabel3D labels found for {player.Name}`)
 		return
 	end
 	--update both displays
 	local function updateDisplay()
 		local amount = player:GetAttribute("UncollectedCoins") or 0
-		for _, label in ipairs(labels) do
-			label.Text = tostring(math.floor(amount))
-		end
+		amountLabel.Text = tostring(math.floor(amount))
 	end
 	--set initial amount
 	updateDisplay()
