@@ -12,9 +12,9 @@ local cpsLabel
 
 for _, object in ipairs(mainHUD:GetDescendants()) do
 	if object:IsA("TextLabel") then
-		if object.Text == "12, 450" then
+		if object.Text == "0" then
 			coinsLabel = object
-        elseif object.Text == "+100/s" then
+        elseif object.Text == "+0/s" then
             cpsLabel = object
 		end
 	end
