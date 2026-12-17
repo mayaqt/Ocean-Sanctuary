@@ -85,6 +85,111 @@ local function updateTotalCPS(player)
 	player:SetAttribute("TotalCPS", totalCPS)
 end
 
+--shows an individual fish's cps popup
+local function showCPSPopup(fish, side)
+	--find fish's island
+	local current = fish.Parent
+	local island
+	while current and current ~= Workspace do
+		if current:GetAttribute("OwnerUserId") then
+			island = current
+			break
+		end
+		current = current.Parent
+	end
+	if not island then
+		return
+	end
+	--find original coin image
+	local coinCollector = island:FindFirstChild("CoinCollector")
+	if not coinCollector then
+		return
+	end
+
+	local coinDisplay = coinCollector:FindFirstChild("CoinDisplay")
+	if not coinDisplay then
+		return
+	end
+
+	local originalCoinIcon = coinDisplay:FindFirstChild("CoinIcon")
+	if not originalCoinIcon then
+		warn(`CoinIcon not found!`)
+		return
+	end
+	--get the fish's cps and primary part
+	local cps = fish:GetAttribute("CPS")
+	local primaryPart = fish.PrimaryPart
+	if not cps or not primaryPart then
+		return
+	end
+	--attachment follows the fish as it swims
+	local attachment = Instance.new("Attachment")
+	attachment.Name = "CPSPopupAttachment"
+	--positive X points towards the fish's head & Y alternates both sides
+	attachment.Position = Vector3.new(1.5, side * 0.6, 0)
+	attachment.Parent = primaryPart
+	--create popup billboard
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "CPSPopup"
+	billboard.Adornee = attachment
+	billboard.Size = UDim2.fromOffset(105, 36)
+	billboard.AlwaysOnTop = true
+	billboard.LightInfluence = 0
+	billboard.Parent = Workspace
+	--create the cps amount
+	local label = Instance.new("TextLabel")
+	label.Name = "CPSAmount"
+	label.Size = UDim2.fromOffset(72, 36)
+	label.Position = UDim2.fromOffset(0, 0)
+	label.BackgroundTransparency = 1
+	label.Text = `+{tostring(cps)}`
+	label.TextColor3 = Color3.fromRGB(254, 200, 41)
+	label.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	label.TextStrokeTransparency = 0.3
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.TextXAlignment = Enum.TextXAlignment.Right
+	label.Parent = billboard
+	--clone the coin image
+	local coinIcon = originalCoinIcon:Clone()
+	coinIcon.Name = "CPSCoinIcon"
+	coinIcon.AnchorPoint = Vector2.new(0, 0.5)
+	coinIcon.Position = UDim2.fromOffset(76, 18)
+	coinIcon.Size = UDim2.fromOffset(22, 22)
+	coinIcon.BackgroundTransparency = 1
+	coinIcon.ImageTransparency = 0
+	coinIcon.Visible = true
+	coinIcon.Parent = billboard
+	--animate the popup upwards and fade out
+	local animationInfo = TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local floatTween = TweenService:Create(billboard, animationInfo, { StudsOffset = Vector3.new(0, 1, 0) })
+	local fadeTween = TweenService:Create(label, animationInfo, {
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	})
+	local coinFadeTween = TweenService:Create(coinIcon, animationInfo, { ImageTransparency = 1 })
+	floatTween:Play()
+	fadeTween:Play()
+	coinFadeTween:Play()
+	--remove temp objects
+	task.delay(0.7, function()
+		billboard:Destroy()
+		attachment:Destroy()
+	end)
+end
+--starts the individual fish cps popups
+local function startCPSPopups(fish)
+	task.spawn(function()
+		local side = 1
+		while fish.Parent do
+			showCPSPopup(fish, side)
+			--switch sides for next popup
+			side = -side
+			task.wait(1)
+		end
+	end)
+end
+
 local random = Random.new()
 --secs for fish to turn around
 local turnTime = 0.6
@@ -220,6 +325,8 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		fishRecord.tankId = tankId
 		--lets fish swim independently w/out stopping
 		task.spawn(swimFish, placedFish, water)
+		--starts fish cps popups
+		startCPSPopups(placedFish)
 		--update the tank's fish count
 		fishTank:SetAttribute("FishCount", fishCount + 1)
 
