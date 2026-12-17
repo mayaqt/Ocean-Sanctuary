@@ -14,7 +14,9 @@ local function createDefaultData()
 	return {
 		Coins = 0,
 		Fish = {},
-		Tanks = {},
+		Tanks = {
+			Tank1 = true,
+		},
 		FishIndex = {},
 		IslandEarnings = {
 			UncollectedCoins = 0,
@@ -48,7 +50,12 @@ function PlayerData.LoadPlayer(player)
 			data.Fish = {}
 		end
 		if type(data.Tanks) ~= "table" then
-			data.Tanks = {}
+			data.Tanks = {
+				Tank1 = true,
+			}
+		end
+		if data.Tanks.Tank1 == nil then
+			data.Tanks.Tank1 = true
 		end
 		if type(data.FishIndex) ~= "table" then
 			data.FishIndex = {}
