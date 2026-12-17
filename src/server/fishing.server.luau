@@ -87,7 +87,6 @@ end
 
 --shows an individual fish's cps popup
 local function showCPSPopup(fish, side)
-	print("CPS popup function running for:", fish.Name)
 	--find fish's island
 	local current = fish.Parent
 	local island
@@ -99,7 +98,6 @@ local function showCPSPopup(fish, side)
 		current = current.Parent
 	end
 	if not island then
-		print("Island found:", island.Name)
 		return
 	end
 	--find original coin image
@@ -122,14 +120,13 @@ local function showCPSPopup(fish, side)
 	local cps = fish:GetAttribute("CPS")
 	local primaryPart = fish.PrimaryPart
 	if not cps or not primaryPart then
-		print("Fish PrimaryPart found:", primaryPart.Name, "CPS:", cps)
 		return
 	end
 	--attachment follows the fish as it swims
 	local attachment = Instance.new("Attachment")
 	attachment.Name = "CPSPopupAttachment"
 	--positive X points towards the fish's head & Y alternates both sides
-	attachment.Position = Vector3.new(1.5, side * 0.6, 0)
+	attachment.Position = Vector3.new(1, side * 0.6, 0)
 	attachment.Parent = primaryPart
 	--create popup billboard
 	local billboard = Instance.new("BillboardGui")
@@ -142,8 +139,8 @@ local function showCPSPopup(fish, side)
 	--create the cps amount
 	local label = Instance.new("TextLabel")
 	label.Name = "CPSAmount"
-	label.Size = UDim2.fromOffset(72, 36)
-	label.Position = UDim2.fromOffset(0, 0)
+	label.Size = UDim2.new(1, -18, 1, 0)
+	label.Position = UDim2.fromOffset(18, 0)
 	label.BackgroundTransparency = 1
 	label.Text = `{tostring(cps)}`
 	label.TextColor3 = Color3.fromRGB(254, 200, 41)
@@ -152,13 +149,14 @@ local function showCPSPopup(fish, side)
 	label.Font = Enum.Font.FredokaOne
 	label.TextScaled = false
 	label.TextSize = 18
-	label.TextXAlignment = Enum.TextXAlignment.Right
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextYAlignment = Enum.TextYAlignment.Center
 	label.Parent = billboard
 	--clone the coin image
 	local coinIcon = originalCoinIcon:Clone()
 	coinIcon.Name = "CPSCoinIcon"
 	coinIcon.AnchorPoint = Vector2.new(0, 0.5)
-	coinIcon.Position = UDim2.fromOffset(76, 18)
+	coinIcon.Position = UDim2.fromOffset(0, 18)
 	coinIcon.Size = UDim2.fromOffset(18, 18)
 	coinIcon.BackgroundTransparency = 1
 	coinIcon.ImageTransparency = 0
