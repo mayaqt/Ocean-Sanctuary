@@ -45,7 +45,7 @@ local function spawnPlayerTanks(player, island, data)
 			tank.Name = tankId
 			tank:SetAttribute("TankId", tankId)
 			tank.Parent = island
-			tank:PivotTo(marker.CFrame)
+			tank:PivotTo(marker.CFrame * CFrame.new(0, 0, -1) * CFrame.Angles(math.rad(90), 0, 0))
 			print(`Spawned {tankId} for {player.Name}`)
 		end
 	end
