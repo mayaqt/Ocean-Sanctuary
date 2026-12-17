@@ -58,6 +58,7 @@ local function createCoinBurst(coinCollector)
 				ImageTransparency = 1,
 				Rotation = rotation,
 			})
+
 		task.delay(delayTime, function()
 			if coin.Parent then
 				coinTween:Play()
