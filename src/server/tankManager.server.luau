@@ -8,6 +8,13 @@ local TankTemplates = ServerStorage:WaitForChild("TankTemplates")
 local TankTemplate = TankTemplates:WaitForChild("FishTankLv1")
 --player data module
 local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
+--tank prices
+local tankPrices = {
+	Tank2 = 200,
+	Tank3 = 500,
+}
+--purchase locks
+local purchaseLocks = {}
 
 --find player's island
 local function getPlayerIsland(player)
@@ -51,6 +58,71 @@ local function spawnPlayerTanks(player, island, data)
 	end
 end
 
+--setup tank purchase pads
+local function setupTankPurchasePads(player, island, data)
+	local tankRow = island:WaitForChild("TankRow1", 10)
+	if not tankRow then
+		return
+	end
+
+	for tankId, price in pairs(tankPrices) do
+		local padName = `TankPurchasePad{string.sub(tankId, 5)}`
+		local pad = tankRow:FindFirstChild(padName)
+		if not pad or not pad:IsA("BasePart") then
+			warn(`{padName} not found for {player.Name}`)
+			continue
+		end
+		--hide pad after buy tank
+		if data.Tanks[tankId] == true then
+			pad.Transparency = 1
+			pad.CanTouch = false
+			pad:SetAttribute("Purchased", true)
+			continue
+		end
+		local busy = false
+
+		pad.Touched:Connect(function(hit)
+			--find player that touch the pad
+			local character = hit:FindFirstAncestorOfClass("Model")
+			if not character then
+				return
+			end
+			--only island owner can buy
+			local touchingPlayer = Players:GetPlayerFromCharacter(character)
+			if touchingPlayer ~= player then
+				return
+			end
+			--double check island ownership
+			if island:GetAttribute("OwnerUserId") ~= player.UserId then
+				return
+			end
+			--prevent repeated purchases
+			if busy or data.Tanks[tankId] == true then
+				return
+			end
+			busy = true
+			--check player's coins
+			if data.Coins < price then
+				busy = false
+				return
+			end
+			--deduct coins
+			data.Coins -= price
+			player:SetAttribute("Coins", data.Coins)
+			--save tank ownership
+			data.Tanks[tankId] = true
+			--hide purchased pad
+			pad:SetAttribute("Purchased", true)
+			pad.Transparency = 1
+			pad.CanTouch = false
+			--spawn new tank
+			spawnPlayerTanks(player, island, data)
+			print(`{player.Name} purchased {tankId} for {price} coins`)
+			busy = false
+		end)
+	end
+end
+
 local function setupPlayer(player)
 	--wait for player data and island
 	while player.Parent == Players do
@@ -66,6 +138,7 @@ local function setupPlayer(player)
 				data.Tanks.Tank1 = true
 			end
 			spawnPlayerTanks(player, island, data)
+			setupTankPurchasePads(player, island, data)
 			return
 		end
 		task.wait(0.1)
