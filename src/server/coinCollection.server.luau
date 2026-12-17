@@ -15,19 +15,24 @@ local function animateCollector(coinCollector, pressed)
 		originalCFrame = coinCollector.CFrame
 		coinCollector:SetAttribute("OriginalCFrame", originalCFrame)
 	end
-	local pressedCFrame = originalCFrame + Vector3.new(0, -0.5, 0)
+	local pressedCFrame = originalCFrame + Vector3.new(0, -0.1, 0)
 	local targetCFrame
 	if pressed then
 		targetCFrame = pressedCFrame
 	else
 		targetCFrame = originalCFrame
 	end
-	local tween = TweenService:Create(
+	local pressTween = TweenService:Create(
 		coinCollector,
-		TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 		{ CFrame = targetCFrame }
 	)
-	tween:Play()
+	local releaseTween = TweenService:Create(
+		coinCollector,
+		TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ CFrame = originalCFrame }
+	)
+	pressTween:Play()
 end
 
 local function collectCoins(player, island, coinCollector)
@@ -84,7 +89,9 @@ local function setupCollector(player)
 		warn(`CoinCollector not found for {player.Name}`)
 		return
 	end
-	--detect player touching the collection point
+	--update the touch detection
+	local touchingParts = {}
+	--detect when the player steps onto the collector
 	coinCollector.Touched:Connect(function(hit)
 		local character = hit:FindFirstAncestorOfClass("Model")
 		if not character then
@@ -95,8 +102,24 @@ local function setupCollector(player)
 		if playerTouching ~= player then
 			return
 		end
-
+		--remember the body part touching the collector
+		if touchingParts[hit] then
+			return
+		end
+		touchingParts[hit] = true
+		--press the collector
+		animateCollector(coinCollector, true)
+		--collect coins
 		collectCoins(player, island, coinCollector)
+	end)
+	--detect when the player leaves the collector
+	coinCollector.TouchEnded:Connect(function(hit)
+		if not touchingParts[hit] then
+			return
+		end
+		touchingParts[hit] = nil
+		--release only when no body parts are touching
+		releaseTween:Play()
 	end)
 end
 --setup for new players
