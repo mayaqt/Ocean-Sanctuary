@@ -49,6 +49,7 @@ local function createCoinBurst(coinCollector)
 		local offsetX = math.random(-75, 75)
 		local offsetY = math.random(-100, -45)
 		local rotation = math.random(-45, 45)
+		local delayTime = math.random(0, 15) / 100
 		--animate the coin
 		local coinTween =
 			TweenService:Create(coin, TweenInfo.new(burstDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -57,7 +58,11 @@ local function createCoinBurst(coinCollector)
 				ImageTransparency = 1,
 				Rotation = rotation,
 			})
-		coinTween:Play()
+		task.delay(delayTime, function()
+			if coin.Parent then
+				coinTween:Play()
+			end
+		end)
 	end
 	--remove the temp effect
 	task.delay(burstDuration + 0.1, function()
