@@ -10,7 +10,7 @@ local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
 local collecting = {}
 
 local function animateCollector(coinCollector, originalCFrame, pressed)
-	local pressedCFrame = originalCFrame + Vector3.new(0, -0.1, 0)
+	local pressedCFrame = originalCFrame + Vector3.new(0, -0.3, 0)
 	local targetCFrame
 	if pressed then
 		targetCFrame = pressedCFrame
@@ -19,7 +19,7 @@ local function animateCollector(coinCollector, originalCFrame, pressed)
 	end
 	local pressTween = TweenService:Create(
 		coinCollector,
-		TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 		{ CFrame = targetCFrame }
 	)
 	pressTween:Play()
