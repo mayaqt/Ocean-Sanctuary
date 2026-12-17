@@ -87,6 +87,7 @@ end
 
 --shows an individual fish's cps popup
 local function showCPSPopup(fish, side)
+	print("CPS popup function running for:", fish.Name)
 	--find fish's island
 	local current = fish.Parent
 	local island
@@ -98,6 +99,7 @@ local function showCPSPopup(fish, side)
 		current = current.Parent
 	end
 	if not island then
+		print("Island found:", island.Name)
 		return
 	end
 	--find original coin image
@@ -120,6 +122,7 @@ local function showCPSPopup(fish, side)
 	local cps = fish:GetAttribute("CPS")
 	local primaryPart = fish.PrimaryPart
 	if not cps or not primaryPart then
+		print("Fish PrimaryPart found:", primaryPart.Name, "CPS:", cps)
 		return
 	end
 	--attachment follows the fish as it swims
@@ -142,12 +145,13 @@ local function showCPSPopup(fish, side)
 	label.Size = UDim2.fromOffset(72, 36)
 	label.Position = UDim2.fromOffset(0, 0)
 	label.BackgroundTransparency = 1
-	label.Text = `+{tostring(cps)}`
+	label.Text = `{tostring(cps)}`
 	label.TextColor3 = Color3.fromRGB(254, 200, 41)
 	label.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
 	label.TextStrokeTransparency = 0.3
 	label.Font = Enum.Font.FredokaOne
-	label.TextScaled = true
+	label.TextScaled = false
+	label.TextSize = 18
 	label.TextXAlignment = Enum.TextXAlignment.Right
 	label.Parent = billboard
 	--clone the coin image
@@ -155,13 +159,13 @@ local function showCPSPopup(fish, side)
 	coinIcon.Name = "CPSCoinIcon"
 	coinIcon.AnchorPoint = Vector2.new(0, 0.5)
 	coinIcon.Position = UDim2.fromOffset(76, 18)
-	coinIcon.Size = UDim2.fromOffset(22, 22)
+	coinIcon.Size = UDim2.fromOffset(18, 18)
 	coinIcon.BackgroundTransparency = 1
 	coinIcon.ImageTransparency = 0
 	coinIcon.Visible = true
 	coinIcon.Parent = billboard
 	--animate the popup upwards and fade out
-	local animationInfo = TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local animationInfo = TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local floatTween = TweenService:Create(billboard, animationInfo, { StudsOffset = Vector3.new(0, 1, 0) })
 	local fadeTween = TweenService:Create(label, animationInfo, {
 		TextTransparency = 1,
