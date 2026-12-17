@@ -52,6 +52,15 @@ local function collectCoins(player, island, coinCollector)
 	local uncollectedCoins = data.IslandEarnings.UncollectedCoins
 	--only collect if there are coins available
 	if uncollectedCoins > 0 then
+		--play the sound for 1 sec
+		local collectionSound = coinCollector:FindFirstChild("CollectionSound")
+		if collectionSound then
+			collectionSound:Play()
+			task.delay(1, function()
+				collectionSound:Stop()
+				collectionSound.TimePosition = 0
+			end)
+		end
 		--transfer coins
 		data.Coins += uncollectedCoins
 		--reset uncollected coins
