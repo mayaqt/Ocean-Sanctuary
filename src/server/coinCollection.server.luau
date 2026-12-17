@@ -2,10 +2,13 @@
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 --connect to PlayerData
 local PlayerData = require(script.Parent:WaitForChild("PlayerData"))
 --workspace
 local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
+--replicated storage
+local CoinBurstEvent = ReplicatedStorage:WaitForChild("CoinBurstEvent")
 --debounce
 local collecting = {}
 
@@ -68,6 +71,8 @@ local function collectCoins(player, island, coinCollector)
 		--update player attributes
 		player:SetAttribute("Coins", data.Coins)
 		player:SetAttribute("UncollectedCoins", 0)
+        --show coin burst effect
+		CoinBurstEvent:FireClient(player, coinCollector)
 		print(`{player.Name} collected {uncollectedCoins} coins!`)
 	end
 	--release debounce

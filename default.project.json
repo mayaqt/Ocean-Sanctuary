@@ -10,6 +10,9 @@
       },
       "FishingProgressEvent": {
         "$className": "RemoteEvent"
+      },
+      "CoinBurstEvent": {
+        "$className": "RemoteEvent"
       }
     },
 
