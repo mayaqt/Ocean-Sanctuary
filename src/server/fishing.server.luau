@@ -135,7 +135,7 @@ local function showCPSPopup(fish, side)
 	billboard.Size = UDim2.fromOffset(105, 36)
 	billboard.AlwaysOnTop = true
 	billboard.LightInfluence = 0
-	billboard.Parent = Workspace
+	billboard.Parent = attachment
 	--create the cps amount
 	local label = Instance.new("TextLabel")
 	label.Name = "CPSAmount"
