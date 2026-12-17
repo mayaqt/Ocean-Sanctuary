@@ -9,12 +9,7 @@ local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
 --debounce
 local collecting = {}
 
-local function animateCollector(coinCollector, pressed)
-	local originalCFrame = coinCollector.CFrame
-	if not originalCFrame then
-		originalCFrame = coinCollector.CFrame
-		coinCollector:SetAttribute("OriginalCFrame", originalCFrame)
-	end
+local function animateCollector(coinCollector, originalCFrame, pressed)
 	local pressedCFrame = originalCFrame + Vector3.new(0, -0.1, 0)
 	local targetCFrame
 	if pressed then
@@ -27,12 +22,8 @@ local function animateCollector(coinCollector, pressed)
 		TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 		{ CFrame = targetCFrame }
 	)
-	local releaseTween = TweenService:Create(
-		coinCollector,
-		TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-		{ CFrame = originalCFrame }
-	)
 	pressTween:Play()
+	pressTween.Completed:Wait()
 end
 
 local function collectCoins(player, island, coinCollector)
@@ -61,7 +52,6 @@ local function collectCoins(player, island, coinCollector)
 	local uncollectedCoins = data.IslandEarnings.UncollectedCoins
 	--only collect if there are coins available
 	if uncollectedCoins > 0 then
-		animateCollector(coinCollector)
 		--transfer coins
 		data.Coins += uncollectedCoins
 		--reset uncollected coins
@@ -89,10 +79,18 @@ local function setupCollector(player)
 		warn(`CoinCollector not found for {player.Name}`)
 		return
 	end
+	--store original poeition of coin collector
+	local originalCFrame = coinCollector.CFrame
+	--find collection trigger
+	local collectionTrigger = island:WaitForChild("CollectionTrigger", 10)
+	if not collectionTrigger then
+		warn(`CollectionTrigger not found for {player.Name}`)
+		return
+	end
 	--update the touch detection
 	local touchingParts = {}
 	--detect when the player steps onto the collector
-	coinCollector.Touched:Connect(function(hit)
+	collectionTrigger.Touched:Connect(function(hit)
 		local character = hit:FindFirstAncestorOfClass("Model")
 		if not character then
 			return
@@ -106,20 +104,25 @@ local function setupCollector(player)
 		if touchingParts[hit] then
 			return
 		end
+		local wasEmpty = next(touchingParts) == nil
 		touchingParts[hit] = true
 		--press the collector
-		animateCollector(coinCollector, true)
+		if wasEmpty then
+			animateCollector(coinCollector, originalCFrame, true)
+		end
 		--collect coins
 		collectCoins(player, island, coinCollector)
 	end)
 	--detect when the player leaves the collector
-	coinCollector.TouchEnded:Connect(function(hit)
+	collectionTrigger.TouchEnded:Connect(function(hit)
 		if not touchingParts[hit] then
 			return
 		end
 		touchingParts[hit] = nil
 		--release only when no body parts are touching
-		releaseTween:Play()
+		if next(touchingParts) == nil then
+			animateCollector(coinCollector, originalCFrame, false)
+		end
 	end)
 end
 --setup for new players
