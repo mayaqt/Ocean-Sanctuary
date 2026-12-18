@@ -233,6 +233,115 @@ local function swimFish(fish, water)
 	end
 end
 
+--restore fish in tanks when player rejoins
+local function restorePlayerFish(player)
+	--wait for player's saved data
+	local data = getPlayerData(player)
+	--wait for player's island to load
+	local island
+	while player.Parent and not island do
+		for _, currentIsland in ipairs(Workspace.PlayerIslands:GetChildren()) do
+			if currentIsland:GetAttribute("OwnerUserId") == player.UserId then
+				island = currentIsland
+				break
+			end
+		end
+		if not island then
+			task.wait(0.1)
+		end
+	end
+	if not island then
+		return
+	end
+	--find each fish's saved tank and recreate it
+	for _, record in ipairs(data.Fish) do
+		if record.tankId then
+			local fishTank = island:FindFirstChild(record.tankId)
+			--wait for tank to spawn
+			while player.Parent and not fishTank do
+				task.wait(0.1)
+				fishTank = island:FindFirstChild(record.tankId)
+			end
+			if not fishTank then
+				continue
+			end
+			local placedFishFolder = fishTank:FindFirstChild("PlacedFish")
+			local water = fishTank:FindFirstChild("Water_Inside")
+			if not placedFishFolder or not water then
+				warn(`Missing fish folder or water in {record.tankId}`)
+				continue
+			end
+			--prevent restoring the same fish twice
+			local alreadyRestored = false
+			for _, existingFish in ipairs(placedFishFolder:GetChildren()) do
+				if existingFish:GetAttribute("UniqueId") == record.uniqueId then
+					alreadyRestored = true
+					break
+				end
+			end
+			if alreadyRestored then
+				continue
+			end
+			--find the fish's info
+			local fishInfo
+			for _, info in ipairs(sunlightFish) do
+				if info.id == record.speciesId then
+					fishInfo = info
+					break
+				end
+			end
+			if not fishInfo then
+				warn(`Fish data not found for {record.speciesId}`)
+				continue
+			end
+			--find the original fish model
+			local fishModel = FishModels:FindFirstChild(record.speciesId)
+			if not fishModel then
+				warn(`Fish Model not found for {record.speciesId}`)
+				continue
+			end
+			--create fish inside the saved tank
+			local placedFish = fishModel:Clone()
+			placedFish.Parent = placedFishFolder
+			placedFish:SetAttribute("CPS", fishInfo.cps)
+			placedFish:SetAttribute("UniqueId", record.uniqueId)
+			--prevent fish from falling or colliding
+			for _, part in ipairs(placedFish:GetDescendants()) do
+				if part:IsA("BasePart") then
+					part.Anchored = true
+					part.CanCollide = false
+				end
+			end
+			--position the fish inside the water
+			placedFish:PivotTo(water.CFrame * CFrame.Angles(math.rad(90), 0, 0))
+			--restart fish behaviour
+			task.spawn(swimFish, placedFish, water)
+			startCPSPopups(placedFish)
+			print(`Restored {fishInfo.name} in {record.tankId}`)
+		end
+	end
+	--update tank fish counts
+	for _, fishTank in ipairs(island:GetChildren()) do
+		if fishTank:IsA("Model") then
+			local placedFishFolder = fishTank:FindFirstChild("PlacedFish")
+			if placedFishFolder then
+				fishTank:SetAttribute("FishCount", #placedFishFolder:GetChildren())
+			end
+		end
+	end
+	--recalculate the player's total cps
+	updateTotalCPS(player)
+	print(`Finished restoring fish for {player.Name}`)
+end
+--restore fish when players join
+Players.PlayerAdded:Connect(function(player)
+	task.spawn(restorePlayerFish, player)
+end)
+--handle players in server
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(restorePlayerFish, player)
+end
+
 --player interaction in their own island
 ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 	if prompt.Parent.Name ~= "FishingSpot" and prompt.Name ~= "ManageTankPrompt" then
