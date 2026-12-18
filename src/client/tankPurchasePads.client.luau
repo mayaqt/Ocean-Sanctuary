@@ -42,10 +42,17 @@ local function updatePurchasePads()
 					local unlocked = pad:GetAttribute("Unlocked") == true
 					local purchased = pad:GetAttribute("Purchased") == true
 					--hide locked or purchased pads
+					local purchaseLabel = pad:FindFirstChild("PurchaseLabel")
 					if not unlocked or purchased then
 						pad.LocalTransparencyModifier = 1
+						if purchaseLabel then
+							purchaseLabel.Enabled = false
+						end
 					else
 						pad.LocalTransparencyModifier = 0
+						if purchaseLabel then
+							purchaseLabel.Enabled = true
+						end
 					end
 					--update colour based on coins
 					if coins >= price then
