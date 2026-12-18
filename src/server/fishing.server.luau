@@ -434,6 +434,13 @@ ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		placedFish:PivotTo(water.CFrame * CFrame.Angles(math.rad(90), 0, 0))
 		--update tank id after successful placement
 		fishRecord.tankId = tankId
+
+		local saved = PlayerData.SavePlayer(player)
+		if saved then
+			print(`Saved {fish.name} in {tankId}`)
+		else
+			warn(`Failed to save {fish.name} in {tankId}`)
+		end
 		--lets fish swim independently w/out stopping
 		task.spawn(swimFish, placedFish, water)
 		--starts fish cps popups
