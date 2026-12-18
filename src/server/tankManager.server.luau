@@ -13,8 +13,6 @@ local tankPrices = {
 	Tank2 = 200,
 	Tank3 = 500,
 }
---purchase locks
-local purchaseLocks = {}
 
 --find player's island
 local function getPlayerIsland(player)
@@ -32,11 +30,11 @@ local function spawnPlayerTanks(player, island, data)
 		warn(`TankRow1 not found for {player.Name}`)
 		return
 	end
-	--check available tank place
+
 	for tankNumber = 1, 3 do
 		local tankId = `Tank{tankNumber}`
 		local markerName = `TankMarker{tankNumber}`
-		--only spawn tanks the player have
+
 		if data.Tanks[tankId] == true then
 			local marker = tankRow:FindFirstChild(markerName)
 			if not marker then
@@ -72,32 +70,42 @@ local function setupTankPurchasePads(player, island, data)
 			warn(`{padName} not found for {player.Name}`)
 			continue
 		end
-		--hide pad after buy tank
-		if data.Tanks[tankId] == true then
+
+		local purchased = data.Tanks[tankId] == true
+		--tank 3 requires tank 2
+		local unlocked = tankId ~= "Tank3" or data.Tanks.Tank2 == true
+
+		pad:SetAttribute("Purchased", purchased)
+		pad:SetAttribute("Unlocked", unlocked)
+
+		if purchased then
 			pad.Transparency = 1
 			pad.CanTouch = false
-			pad:SetAttribute("Purchased", true)
 			continue
 		end
+		pad.Transparency = 0
+		pad.CanTouch = unlocked
+
 		local busy = false
 
 		pad.Touched:Connect(function(hit)
-			--find player that touch the pad
+			--find the player touching the pad
 			local character = hit:FindFirstAncestorOfClass("Model")
 			if not character then
 				return
 			end
-			--only island owner can buy
+
 			local touchingPlayer = Players:GetPlayerFromCharacter(character)
+			--only the island owner can purchase
 			if touchingPlayer ~= player then
 				return
 			end
-			--double check island ownership
+			--check island ownership
 			if island:GetAttribute("OwnerUserId") ~= player.UserId then
 				return
 			end
-			--prevent repeated purchases
-			if busy or data.Tanks[tankId] == true then
+			--check if already purchased or locked
+			if busy or data.Tanks[tankId] == true or pad:GetAttribute("Unlocked") ~= true then
 				return
 			end
 			busy = true
@@ -115,7 +123,16 @@ local function setupTankPurchasePads(player, island, data)
 			pad:SetAttribute("Purchased", true)
 			pad.Transparency = 1
 			pad.CanTouch = false
-			--spawn new tank
+			--unlock tank 3 after buying tank 2
+			if tankId == "Tank2" then
+				local tank3Pad = tankRow:FindFirstChild("TankPurchasePad3")
+
+				if tank3Pad then
+					tank3Pad:SetAttribute("Unlocked", true)
+					tank3Pad.CanTouch = true
+				end
+			end
+			--spawn the new tank
 			spawnPlayerTanks(player, island, data)
 			print(`{player.Name} purchased {tankId} for {price} coins`)
 			busy = false
@@ -124,12 +141,11 @@ local function setupTankPurchasePads(player, island, data)
 end
 
 local function setupPlayer(player)
-	--wait for player data and island
 	while player.Parent == Players do
 		local data = PlayerData.GetData(player)
 		local island = getPlayerIsland(player)
 		if data and island then
-			--ensure the tank ownership table exist
+			--ensure tank ownership table exists
 			if type(data.Tanks) ~= "table" then
 				data.Tanks = {}
 			end
