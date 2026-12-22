@@ -336,21 +336,12 @@ local function restorePlayerFish(player)
 				warn(`Fish Model not found for {record.speciesId}`)
 				continue
 			end
-			--try the perviously assigned tank first
+			--only restore fish to its originally assigned tank
 			local selectedSlot
 			for _, slot in ipairs(tankSlots) do
 				if slot.tank.Name == preferredTankId and slot.count < slot.capacity then
 					selectedSlot = slot
 					break
-				end
-			end
-			--if the tank is full or unavailable, find another
-			if not selectedSlot then
-				for _, slot in ipairs(tankSlots) do
-					if slot.count < slot.capacity then
-						selectedSlot = slot
-						break
-					end
 				end
 			end
 			--keep the fish in inventory if no tank has space
