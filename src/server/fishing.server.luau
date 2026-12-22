@@ -262,16 +262,16 @@ local function restorePlayerFish(player)
 	end
 	data.Tanks.Tank1 = true
 
-	for tankNumber = 1, 3 do 
-		local tankId = 'Tank{tankNumber}'
+	for tankNumber = 1, 3 do
+		local tankId = `Tank{tankNumber}`
 
 		if data.Tanks[tankId] == true then
 			local fishTank = island:FindFirstChild(tankId)
 			--wait for owned tanks to spawn
-			while player.Parent and not fishTank do 
+			while player.Parent and not fishTank do
 				task.wait(0.1)
 				fishTank = island:FindFirstChild(tankId)
-			end	
+			end
 			if fishTank then
 				local folder = fishTank:FindFirstChild("PlacedFish")
 				local water = fishTank:FindFirstChild("Water_Inside")
@@ -281,7 +281,7 @@ local function restorePlayerFish(player)
 					table.insert(tankSlots, {
 						tank = fishTank,
 						folder = folder,
-						water = water, 
+						water = water,
 						capacity = capacity,
 						count = #folder:GetChildren(),
 					})
@@ -301,19 +301,19 @@ local function restorePlayerFish(player)
 			end
 			--prevent dup restoration
 			local alreadyRestored = false
-			for _, slots in ipairs(tankSlots) do 
-				for _, existingFish in ipairs(slot.folder:GetChildren()) do 
+			for _, slot in ipairs(tankSlots) do
+				for _, existingFish in ipairs(slot.folder:GetChildren()) do
 					if existingFish:GetAttribute("UniqueId") == record.uniqueId then
 						alreadyRestored = true
 						break
 					end
 				end
-				
+
 				if alreadyRestored then
 					break
 				end
 			end
-			
+
 			if alreadyRestored then
 				continue
 			end
@@ -337,24 +337,24 @@ local function restorePlayerFish(player)
 				continue
 			end
 			--try the perviously assigned tank first
-			local selectedSlot 
+			local selectedSlot
 			for _, slot in ipairs(tankSlots) do
-				if slot.tank.Name == preferredTankId and slot.count < slo.capacity then
+				if slot.tank.Name == preferredTankId and slot.count < slot.capacity then
 					selectedSlot = slot
 					break
-			end
+				end
 			end
 			--if the tank is full or unavailable, find another
-			if not selectedSlot then 
-				for _, slot in ipairs(tankSlots) do 
-					if slot.count < slot.capacity then 
+			if not selectedSlot then
+				for _, slot in ipairs(tankSlots) do
+					if slot.count < slot.capacity then
 						selectedSlot = slot
 						break
 					end
 				end
 			end
 			--keep the fish in inventory if no tank has space
-			if not selectedSlot then 
+			if not selectedSlot then
 				if record.tankId ~= nil then
 					record.tankId = nil
 					dataChanged = true
@@ -385,15 +385,15 @@ local function restorePlayerFish(player)
 			task.spawn(swimFish, placedFish, selectedSlot.water)
 			startCPSPopups(placedFish)
 			selectedSlot.count += 1
-			print(`Restored {fishInfo.name} in {tankId}`)
+			print(`Restored {fishInfo.name} in {selectedSlot.tank.Name}`)
 		end
 	end
 	--update tank fish counts
-	for _, slot in ipairs(tankSlots) do 
+	for _, slot in ipairs(tankSlots) do
 		slot.tank:SetAttribute("FishCount", slot.count)
 	end
 	--save migrated tank assignments
-	if dataChanged then 
+	if dataChanged then
 		local saved = PlayerData.SavePlayer(player)
 		if saved then
 			print(`Updated fish tank assignments for {player.Name}`)
