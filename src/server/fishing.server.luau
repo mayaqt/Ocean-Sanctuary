@@ -266,7 +266,7 @@ local function restorePlayerFish(player)
 			--wait for tank to spawn
 			while player.Parent and not fishTank do
 				task.wait(0.1)
-				fishTank = island:FindFirstChild(record.tankId)
+				fishTank = island:FindFirstChild(tankId)
 			end
 			if not fishTank then
 				continue
