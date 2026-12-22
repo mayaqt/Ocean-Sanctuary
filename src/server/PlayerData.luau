@@ -77,6 +77,14 @@ function PlayerData.LoadPlayer(player)
 		--for new player
 		sessionData[player.UserId] = createDefaultData()
 	end
+	local loadedData = sessionData[player.UserId]
+
+	print("DATA LOADED:", player.Name)
+	print("TOTAL FISH RECORDS:", #loadedData.Fish)
+
+	for _, record in ipairs(loadedData.Fish) do
+		print("LOADED FISH:", record.speciesId, "TANK:", record.tankId)
+	end
 	--successful loading
 	return true
 end

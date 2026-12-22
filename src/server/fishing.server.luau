@@ -237,6 +237,7 @@ end
 local function restorePlayerFish(player)
 	--wait for player's saved data
 	local data = getPlayerData(player)
+	print("RESTORE STARTED:", player.Name)
 	--wait for player's island to load
 	local island
 	while player.Parent and not island do
@@ -253,10 +254,15 @@ local function restorePlayerFish(player)
 	if not island then
 		return
 	end
+	print("ISLAND FOUND:", island.Name)
 	--find each fish's saved tank and recreate it
 	for _, record in ipairs(data.Fish) do
 		if record.tankId then
-			local fishTank = island:FindFirstChild(record.tankId)
+			local tankId = record.tankId
+			if tankId == "FishTankLv1" then
+				tankId = "Tank1"
+			end
+			local fishTank = island:FindFirstChild(tankId)
 			--wait for tank to spawn
 			while player.Parent and not fishTank do
 				task.wait(0.1)
@@ -265,6 +271,7 @@ local function restorePlayerFish(player)
 			if not fishTank then
 				continue
 			end
+			print("TANK FOUND:", fishTank.Name)
 			local placedFishFolder = fishTank:FindFirstChild("PlacedFish")
 			local water = fishTank:FindFirstChild("Water_Inside")
 			if not placedFishFolder or not water then
@@ -303,6 +310,7 @@ local function restorePlayerFish(player)
 			--create fish inside the saved tank
 			local placedFish = fishModel:Clone()
 			placedFish.Parent = placedFishFolder
+			print("FISH MODEL CLONED:", record.speciesId)
 			placedFish:SetAttribute("CPS", fishInfo.cps)
 			placedFish:SetAttribute("UniqueId", record.uniqueId)
 			--prevent fish from falling or colliding
