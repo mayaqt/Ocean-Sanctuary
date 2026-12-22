@@ -13,6 +13,9 @@
       },
       "CoinBurstEvent": {
         "$className": "RemoteEvent"
+      },
+      "GetInventoryData": {
+        "$className": "RemoteFunction"
       }
     },
 
