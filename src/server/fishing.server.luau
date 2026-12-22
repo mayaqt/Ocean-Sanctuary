@@ -275,7 +275,7 @@ local function restorePlayerFish(player)
 			local placedFishFolder = fishTank:FindFirstChild("PlacedFish")
 			local water = fishTank:FindFirstChild("Water_Inside")
 			if not placedFishFolder or not water then
-				warn(`Missing fish folder or water in {record.tankId}`)
+				warn(`Missing fish folder or water in {tankId}`)
 				continue
 			end
 			--prevent restoring the same fish twice
@@ -325,7 +325,7 @@ local function restorePlayerFish(player)
 			--restart fish behaviour
 			task.spawn(swimFish, placedFish, water)
 			startCPSPopups(placedFish)
-			print(`Restored {fishInfo.name} in {record.tankId}`)
+			print(`Restored {fishInfo.name} in {tankId}`)
 		end
 	end
 	--update tank fish counts
