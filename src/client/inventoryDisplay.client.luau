@@ -6,7 +6,7 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 --gui ref
 local mainHUD = playerGui:WaitForChild("MainHUD")
-local inventoryFolder = mainHUD:WaitForChild("InventoryFolder")
+local inventoryFolder = mainHUD:WaitForChild("Inventory")
 local inventoryContainer = inventoryFolder:WaitForChild("InventoryContainer")
 local inventoryFrame = inventoryContainer:WaitForChild("InventoryFrame")
 local scrollingFrame = inventoryFrame:WaitForChild("ScrollingFrame")
