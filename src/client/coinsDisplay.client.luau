@@ -33,6 +33,7 @@ local function updateCoins()
 	local coins = player:GetAttribute("Coins")
 	if coins ~= nil and coinsLabel then
 		coinsLabel.Text = NumberFormatter.Format(coins)
+	end
 end
 --update cps display
 local function updateCPS()

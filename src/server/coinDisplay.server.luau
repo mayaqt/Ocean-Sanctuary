@@ -1,6 +1,9 @@
 --service
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local NumberFormatter = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("NumberFormatter"))
 
 --workspace
 local PlayerIslands = Workspace:WaitForChild("PlayerIslands")
@@ -33,7 +36,7 @@ local function setupCoinDisplay(player)
 	--update both displays
 	local function updateDisplay()
 		local amount = player:GetAttribute("UncollectedCoins") or 0
-		amountLabel.Text = tostring(math.floor(amount))
+		amountLabel.Text = NumberFormatter.Format(math.floor(amount))
 	end
 	--set initial amount
 	updateDisplay()
