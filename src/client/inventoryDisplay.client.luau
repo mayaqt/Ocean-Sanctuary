@@ -57,7 +57,7 @@ local function createFishCard(fish, count, order)
 
     local fishModel = FishModels:FindFirstChild(fish.speciesId)
     if fishModel then
-        local worldModel Instance.new("WorldModel")
+        local worldModel = Instance.new("WorldModel")
         worldModel.Parent = viewport
         local fishClone = fishModel:Clone()
         fishClone.Parent = worldModel
