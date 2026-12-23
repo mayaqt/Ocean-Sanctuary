@@ -1,5 +1,8 @@
 --service
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local NumberFormatter = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("NumberFormatter"))
 
 --player
 local player = Players.LocalPlayer
@@ -25,32 +28,17 @@ if not coinsLabel then
 	return
 end
 
---format coins with commas
-local function formatNumber(number)
-	local formatted = tostring(math.floor(number))
-
-	while true do
-		local newFormatted, count = formatted:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
-		formatted = newFormatted
-		if count == 0 then
-			break
-		end
-	end
-	return formatted
-end
-
 --update coins display
 local function updateCoins()
 	local coins = player:GetAttribute("Coins")
 	if coins ~= nil and coinsLabel then
-		coinsLabel.Text = formatNumber(coins)
-	end
+		coinsLabel.Text = NumberFormatter.Format(coins)
 end
 --update cps display
 local function updateCPS()
     local cps = player:GetAttribute("TotalCPS") or 0
     if cpsLabel then
-        cpsLabel.Text = `+{formatNumber(cps)}/s`
+        cpsLabel.Text = `+{NumberFormatter.Format(cps)}/s`
     end
 end
 
