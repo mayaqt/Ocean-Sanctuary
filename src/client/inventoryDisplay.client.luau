@@ -13,6 +13,14 @@ local scrollingFrame = inventoryFrame:WaitForChild("ScrollingFrame")
 --replicated storage
 local GetInventoryData = ReplicatedStorage:WaitForChild("GetInventoryData")
 local FishModels = ReplicatedStorage:WaitForChild("Fish Models")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+
+local FishData = require(Shared:WaitForChild("FishData"))
+
+local fishOrder = {}
+for index, fish in ipairs(FishData) do 
+    fishOrder[fish.id] = index
+end
 
 --rarity colours
 local rarityColors = {
@@ -32,6 +40,7 @@ end
 gridLayout.CellSize = UDim2.fromOffset(150, 170)
 gridLayout.CellPadding = UDim2.fromOffset(12, 12)
 gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+gridLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
 --create one card per fish species
 local function createFishCard(fish, count, order)
@@ -47,6 +56,12 @@ local function createFishCard(fish, count, order)
     local corner = Instance.new("UICorner")
     corner.CornerRadius = UDim.new(0, 10)
     corner.Parent = card
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(0, 0, 0)
+    stroke.Thickness = 2
+    stroke.Transparency = 0.2
+    stroke.Parent = card
 
     local viewport = Instance.new("ViewportFrame")
     viewport.Name = "FishViewport"
@@ -68,7 +83,10 @@ local function createFishCard(fish, count, order)
                 part.CanCollide = false
             end
         end
-        fishClone:PivotTo(CFrame.new(0, 0, 0))
+        local tilt = fishClone:GetAttribute("Tilt") or 0
+        fishClone:PivotTo(
+            CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(tilt), 0, 0)
+        )
 
         local camera = Instance.new("Camera")
         camera.FieldOfView = 35
@@ -154,7 +172,7 @@ local function refreshInventory()
         table.insert(sortedFish, entry)
     end
     table.sort(sortedFish, function(a, b)
-        return a.fish.name < b.fish.name
+        return (fishOrder[a.fish.speciesId] or math.huge) < (fishOrder[b.fish.speciesId] or math.huge)
     end)
     --display cards 
     for index, entry in ipairs(sortedFish) do 
