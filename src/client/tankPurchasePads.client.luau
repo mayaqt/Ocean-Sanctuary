@@ -1,6 +1,9 @@
 --services
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local NumberFormatter = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("NumberFormatter"))
 --player
 local player = Players.LocalPlayer
 --folders
@@ -43,6 +46,15 @@ local function updatePurchasePads()
 					local purchased = pad:GetAttribute("Purchased") == true
 					--hide locked or purchased pads
 					local purchaseLabel = pad:FindFirstChild("PurchaseLabel")
+					if purchaseLabel then
+						local background = purchaseLabel:FindFirstChild("Background")
+						if background then
+							local priceLabel = background:FindFirstChild("TankPrice")
+							if priceLabel then 
+								priceLabel.Text = `{NumberFormatter.Format(price)} Coins`
+							end
+						end
+					end
 					if not unlocked or purchased then
 						pad.LocalTransparencyModifier = 1
 						if purchaseLabel then
